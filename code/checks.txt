@@ -1,0 +1,8 @@
+49 dimensions: exponents, Eulerian coefficients and balances OK.
+12500 CRT monomials reconstructed exactly.
+Exact sign margin inequalities OK.
+n=3, m=600, D=360000, 600 decimal digits. Squared norm minus 3 divided by sigma:
+center -183803.8418 minimum over 68 edge samples 30295.94798
+maximum absolute normalized expansion error 4.33072454e-240
+Figure 1: 21 centers and 420 edge samples (including repeats) have the claimed signs.
+Section 2: counts before and after joining and the quadratic coefficient OK.

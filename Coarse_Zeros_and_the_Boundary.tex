@@ -1,0 +1,2428 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=1.07in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{tikz}
+\colorlet{lake}{black}
+\colorlet{rust}{black!55}
+\usepackage[colorlinks,allcolors=black]{hyperref}
+\hypersetup{pdfauthor={Yitzchak Shmalo},pdftitle={Coarse zeros and the boundary of a ball}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\Om}{\Omega}
+\DeclareMathOperator{\vol}{vol}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title[Coarse zeros and the boundary of a ball]{Coarse zeros and the boundary of a ball}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem,
+Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 14, 2026}
+\subjclass[2020]{32A15, 32H30, 14P25, 14P10}
+\keywords{Coarse zeros, transcendental B\'ezout problem, entire maps, connected components, holomorphic maps}
+\begin{document}
+\begin{abstract}
+Let \(f\colon\C^n\to\C^n\) be entire. How many connected components of
+\(\{z\in B_r:\|f(z)\|\le\delta\}\) contain a zero of \(f\)?
+Buhovsky, Polterovich, Polterovich, Shelukhin and Stojisavljevi\'c
+bounded this number by a constant times \(L^{2n-1}\), where
+\(L=\log(\max_{B_{ar}}\|f\|/\delta)\), for fixed \(a>1\) and \(L>\log 2\).
+They asked whether the exponent could be reduced to \(n\). We give a negative answer for every \(n\ge3\).
+In dimension three the count can be at least \(cL^{7/2}\), even for a
+single entire map of order zero with simple zeros and fixed \(\delta\).
+On the other hand, in dimensions two and three the average of the count
+over radii between \(0\) and \(r\) is \(O(L^n)\), and this is sharp.
+In all dimensions the same bound holds at the prescribed radius for
+components containing a zero at distance at least \(r/L\) from the sphere.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Suppose that two zeros of a holomorphic map can be joined by a curve
+along which the map is very small. It is natural to count them as one
+zero. What happens if the zeros lie in a ball and part of the curve
+lies just outside the ball?
+
+Here is an example of what can happen in \(\C^3\). For arbitrarily
+large \(D\) we construct a polynomial map with \(\asymp D^{7/2}\)
+simple zeros, all in the ball of radius \(\sqrt3\). No two of these zeros
+can be joined in the ball while keeping the norm of the map at most one.
+Increase the radius by \(e^{-\sqrt D}\) and we can join the same zeros
+in groups of \(\asymp D\), keeping the norm below one. Throughout,
+the logarithm of the maximum modulus on a ball of twice the original
+radius is of order \(D\). We give the example in Section~\ref{sec:three}.
+
+\subsection{The question}
+Write \(B_r\) for the closed Euclidean ball about the origin and let
+\[
+       f\colon\C^n\longrightarrow\C^n,\qquad
+       \mu(f,r)=\max_{z\in B_r}\|f(z)\|.
+\]
+For a holomorphic function of one variable with \(f(0)=1\), Jensen's
+formula bounds the number of zeros in \(B_r\), with multiplicity,
+by \(\log\mu(f,ar)/\log a\) for every \(a>1\). Cornalba and Shiffman
+\cite{CS} showed that in higher dimensions even an entire map of order
+zero can have an arbitrarily rapidly growing number of isolated zeros.
+Bounding these zeros by the growth of the map is the transcendental
+B\'ezout problem; see Griffiths \cite{G}, the moving lemma of
+Carlson \cite{Ca}, the work of Li and Taylor \cite{LT} and of
+Li \cite{L} relating it to the area of interpolating varieties, and
+the estimate of Ji \cite{J} for an entire map together with its
+Jacobian.
+Stojisavljevi\'c \cite{S} gave a harmonic analogue in the plane.
+
+Buhovsky, I.~Polterovich, L.~Polterovich, Shelukhin and
+Stojisavljevi\'c \cite{B} considered the following count.
+For \(\delta>0\) set
+\[
+ E(f,r,\delta)=B_r\cap\{z:\|f(z)\|\le\delta\},\qquad
+ \zeta(f,r,\delta)=
+ \#\{U\in\pi_0 E(f,r,\delta):U\cap f^{-1}(0)\ne\varnothing\}.
+\]
+Here \(\pi_0\) denotes connected components. In particular a component
+containing a hundred zeros contributes one and a component containing
+no zero contributes zero. This distinction will be important in the
+construction. For coarse counts of nodal domains and their relation
+to topological persistence see Buhovsky, Payette, I.~Polterovich,
+L.~Polterovich, Shelukhin and Stojisavljevi\'c \cite{BPPPSS}.
+
+Fix \(a>1\), \(R>0\) and \(0<\delta<\mu(f,aR)/2\). Put
+\[
+                  M=\mu(f,aR),\qquad L=\log(M/\delta).
+\]
+All logarithms are natural unless a base is specified. Theorem 1.2
+of \cite{B} gives
+\begin{equation}\label{eq:bppss}
+                 \zeta(f,R,\delta)\le C_{a,n} L^{2n-1}.
+\end{equation}
+For \(f(z)=(1+e^{z_1},\ldots,1+e^{z_n})\) and fixed small
+\(\delta\), the zeros form a grid and the count is of order
+\(R^n\), while \(L\) is of order \(R\).
+The authors ask in \cite[Remark 1.3]{B} how far the exponent in
+\eqref{eq:bppss} can be reduced, and in particular whether one
+can take \(n\). For a survey of this circle of ideas see Buhovsky \cite{Bu}.
+
+There is a reason to expect \(n\). A Taylor polynomial of degree
+\(O_{a,n}(L)\) approximates \(f\) on \(B_R\) to within \(\delta/4\).
+If a component misses the sphere, one can count its zeros by
+Rouch\'e's theorem and B\'ezout's theorem. Indeed, the total number
+of zeros in all such components, with multiplicity, is \(O_{a,n}(L^n)\)
+by \cite[Theorems 1.6 and 1.7]{B}. In the terminology of that paper
+these components are \emph{islands}. Components meeting the sphere are
+called \emph{peninsulas}. The exponent \(2n-1\) enters their proof
+precisely when they count on the sphere \cite[Remark 2.3]{B}.
+
+\subsection{The lower bound}
+For \(n\ge3\) let
+\begin{equation}\label{eq:gain}
+       g_n=\max_{\substack{1\le p\le\lfloor n/3\rfloor\\ p\in\mathbb Z}}
+                            \frac{p(n-2p)}{n-p}.
+\end{equation}
+\begin{theorem}\label{thm:lower}
+For every \(n\ge3\) there is an entire map \(F\colon\C^n\to\C^n\)
+with only simple zeros and a sequence \(r_j\to\infty\) for which
+\[
+           \log(1+\mu(F,T))\le C_n(1+T),\qquad
+           \zeta(F,r_j,1)\ge c_n r_j^{n+g_n}.
+\]
+There is also an entire map \(G\) of order zero with only simple zeros
+and a sequence \(s_j\to\infty\) such that for each fixed \(a>1\)
+and all sufficiently large \(j\),
+\[
+            \zeta(G,s_j,1)\ge c_{a,n}
+                        \big(\log\mu(G,as_j)\big)^{n+g_n}.
+\]
+\end{theorem}
+Thus even if the constant is allowed to depend on the map, an exponent
+below \(n+g_n\) cannot hold in general. If \(\theta_n\) denotes the
+infimum of the exponents admissible in \eqref{eq:bppss}, we obtain
+\[
+                     n+g_n\le\theta_n\le 2n-1.
+\]
+Maximizing \(x(1-2x)/(1-x)\) gives \(x=1-1/\sqrt2\). Rounding
+\(nx\) to an allowed integer changes the maximum in \eqref{eq:gain}
+by \(O(1/n)\), so \(n+g_n=(4-2\sqrt2)n+O(1/n)\).
+
+How can the number of components exceed the B\'ezout count for
+the approximating polynomial? We start with two equations in three
+variables. On the resulting curve the squared distance from the
+origin oscillates about \(3\). We arrange for two families of rays
+in a parameter plane to cut out small quadrilaterals. Over each
+quadrilateral a point of the curve lies inside the ball, while over
+its entire boundary the curve lies outside. This remains true when
+we thicken the curve. A third equation, arbitrarily small on the
+ball, places an isolated zero in each of the pieces already separated
+by the sphere. B\'ezout's theorem applies to the degrees of all three
+equations. The logarithm of the maximum modulus hardly sees the third.
+
+\subsection{What changes when the radius varies?}
+The sphere can separate two zeros at one radius and allow them to
+join at a slightly larger radius. This suggests counting how long
+the zeros stay apart. Define
+\[
+              \overline{\zeta}(f,R,\delta)
+                    =\frac1R\int_0^R\zeta(f,r,\delta)\,dr .
+\]
+We keep \(\delta\) fixed and use the same maximum \(M=\mu(f,aR)\)
+for the whole interval.
+
+\begin{theorem}\label{thm:average}
+For every \(a>1\), \(R>0\) and \(0<\delta<\mu(f,aR)/2\),
+\[
+ \overline{\zeta}(f,R,\delta)\le C_{a,n}
+ \begin{cases}
+ L^n,&n=2,3,\\[2pt]
+ L^{\,2n-2-2(n-1)/(n-2)^2}
+       \log^{(4n-6)/(n-2)^2}(2+L),& n\ge4.
+ \end{cases}
+\]
+\end{theorem}
+The exponential grid shows sharpness for \(n=2,3\).
+In dimension three the count at the right endpoint may be at least
+\(cL^{7/2}\) while its average is at most \(CL^3\).
+Table~\ref{tab:powers} gives the first few exponents.
+
+\begin{table}[ht]
+\centering
+\caption{Bounds for the individual radius and the average.
+The last two columns give the bound \(O_{a,n}(L^b\log^e(2+L))\)
+for the average.}\label{tab:powers}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(n\)& Lower bound for \(\theta_n\)& Upper bound for \(\theta_n\)& \(b\)& \(e\)\\
+\midrule
+\(2\)& \(2\)& \(3\)& \(2\)&\(0\)\\
+\(3\)& \(7/2\)& \(5\)& \(3\)&\(0\)\\
+\(4\)& \(14/3\)& \(7\)& \(9/2\)&\(5/2\)\\
+\(5\)& \(23/4\)& \(9\)& \(64/9\)&\(14/9\)\\
+\(6\)& \(7\)& \(11\)& \(75/8\)&\(9/8\)\\
+\(7\)& \(41/5\)& \(13\)& \(288/25\)&\(22/25\)\\
+\(8\)& \(28/3\)& \(15\)& \(245/18\)&\(13/18\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+There is a related question at a fixed radius. How close to the
+sphere must the zeros be for the count to exceed \(CL^n\)?
+For \(0<h\le1/2\) let \(\zeta_h(f,R,\delta)\) count the components
+of \(E(f,R,\delta)\) containing a zero in \(B_{(1-h)R}\).
+We still allow connections in the entire ball \(B_R\).
+
+\begin{theorem}\label{thm:interior}
+For \(n\ge2\), \(a>1\), \(R>0\), \(0<\delta<\mu(f,aR)/2\) and
+\(0<h\le1/2\),
+\[
+        \zeta_h(f,R,\delta)\le C_{a,n}\big(L^n+Lh^{1-n}\big).
+\]
+In particular, if \(L\ge2\), the number of components having a zero
+at distance at least \(R/L\) from the sphere is \(O_{a,n}(L^n)\).
+\end{theorem}
+These components may meet the sphere. The assumption concerns the
+location of just one zero in each component. In dimension two we
+also obtain a quadratic estimate with no depth assumption if a union
+of rational curves of total parametrization degree \(O(L)\) contains
+one zero per component (Theorem~\ref{thm:rational}).
+
+\subsection{The main steps}
+The proof of Theorem~\ref{thm:lower} starts in dimension three.
+Section~\ref{sec:lower} explains how to realize the two families
+of rays in several parameter planes without paying for each high
+power separately. In Section~\ref{sec:entire} we put the different
+scales into a single entire map.
+
+For Theorems~\ref{thm:average} and~\ref{thm:interior} we would like to work on a hypersurface.
+There is no reason for a given nearby level of a given coordinate
+of a Taylor polynomial to meet all the components under consideration.
+We show in Section~\ref{sec:lossless-slice} that we can choose
+a random level which meets each of them with probability bounded
+below independently of \(L\). The choice of scale for the level
+is important. In Section~\ref{sec:depth} the bound for \(\zeta_h\) then follows
+from a volume estimate in the invariant metric of the ball.
+
+For the average, a component which lives for a long time gives a
+component containing a point well inside a ball. The difficulty is
+that these balls have different radii. We prove a packing estimate
+which allows a different radius for each component. Its proof uses
+local graphs of an algebraic variety and slicing on the part where
+these graphs are small. In dimensions two and three
+Proposition~\ref{prop:packing} suffices. Section~\ref{sec:translation}
+gives a further estimate for \(n\ge4\). We integrate in
+Section~\ref{sec:average}. The last two estimates, on rational curves
+and on the leading constant in \eqref{eq:bppss}, are independent of
+the averaging argument.
+
+We write \(A\ll_{a,n} B\) if \(A\le C_{a,n}B\), and use
+\(\asymp_{a,n}\) for the two inequalities. Constants may change
+from one occurrence to the next.
+
+\section{Two families of rays in one plane}\label{sec:three}
+
+We start with a polynomial example. The construction will also
+explain why three variables occur.
+
+\begin{proposition}\label{prop:three}
+Let \(m\) be a sufficiently large integer, \(D=m^2\) and \(R=\sqrt3\).
+There is a polynomial map \(f_m\colon\C^3\to\C^3\) with only simple zeros,
+all in \(B_R^\circ\), for which
+\begin{align}
+ \log\mu(f_m,aR)&\asymp_a D \quad(a>1\ \text{fixed}),\label{eq:threegrowth}\\
+ \zeta(f_m,R,\delta)&=\# f_m^{-1}(0)\asymp D^{7/2}
+                 \qquad (1\le\delta\le e^{D/2}),\label{eq:threecount}\\
+ \zeta(f_m,R+e^{-\sqrt D},1)&\le D^{5/2}.\label{eq:threejoin}
+\end{align}
+If we allow a curve of zeros, the same lower bound in
+\eqref{eq:threecount} holds for a map of degree at most \(2D\).
+\end{proposition}
+
+\subsection{Where the two angles come from}
+To separate points by the sphere we would like the squared norm
+minus the squared radius to be negative at the points and positive
+on the boundary of each of a large number of disjoint regions.
+For \(u\) in the upper half-plane consider
+\[
+           \alpha=\arg u,\qquad \beta=\arg(u-1/2).
+\]
+Specifying the two angles determines \(u\), since
+\begin{equation}\label{eq:angle}
+              u=\frac{e^{i\alpha}\sin\beta}{2\sin(\beta-\alpha)},
+                 \qquad 0<\alpha<\beta<\pi .
+\end{equation}
+Near \((\pi/3,2\pi/3)\) the two distances from \(u\) to \(0\)
+and to \(1/2\) are close to \(1/2\). Fix an open rectangle \(Q\)
+about this pair whose closure gives both distances in
+\([0.49,0.51]\).
+
+Put \(v=u^m\) and \(t=0.35^m(u-1/2)^m\). To test the first
+angle take \((\operatorname{Im}v)^2\). It vanishes on the rays
+\(\alpha=j\pi/m\) and is large halfway between consecutive rays,
+relative to \(|t|\). To cut each of these rays into pieces subtract
+\(\operatorname{Re}t\). Thus we consider
+\begin{equation}\label{eq:Phi3}
+ \Phi(u)=2(\operatorname{Im}v)^2-\operatorname{Re}t
+  =2|u|^{2m}\sin^2(m\alpha)
+       -0.35^m|u-1/2|^m\cos(m\beta).
+\end{equation}
+Take all the angular rectangles contained with their closures in \(Q\)
+with centers \((j\pi/m,2l\pi/m)\) and half-widths
+\((\pi/(2m),\pi/m)\). Their inverse images under the angle map give
+\(\asymp m^2\) quadrilaterals with disjoint interiors.
+Write \(\mathcal C_m\) for the set of inverse images of their centers
+(see Figure~\ref{fig:rays}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+\begin{scope}[shift={(0,-1.45)}]
+\draw[black!55,thin] (-.32,0)--(4.15,0);
+\draw[lake,thick] (0,0) -- (1.95,3.37750);
+\draw[rust,thick,dashed] (3.5,0) -- (1.55,3.37750);
+\draw[lake] (.72,0) arc (0:60:.72);
+\draw[rust] (3.98,0) arc (0:120:.48);
+\node[lake] at (1.03,.48) {\(\alpha\)};
+\node[rust] at (3.98,.72) {\(\beta\)};
+\fill (0,0) circle (1.4pt) node[below=2pt] {\(0\)};
+\fill (3.5,0) circle (1.4pt) node[below=2pt] {\(1/2\)};
+\fill (1.75,3.03109) circle (1.6pt) node[left=5pt] {\(u_0\)};
+\end{scope}
+\begin{scope}[shift={(8,0)},scale=0.66]
+\fill[lake!18] (0.51417,0.29626) -- (0.17156,0.89207) -- (-0.51365,-0.29715) -- (-0.17105,-0.88818) -- cycle;
+\draw[lake,semithick] (2.22577,-0.30911) -- (0.17020,-3.81977);
+\draw[lake,semithick] (1.88526,0.28788) -- (-0.17037,-3.23696);
+\draw[lake,semithick] (1.54405,0.88608) -- (-0.51161,-2.65300);
+\draw[lake,semithick] (1.20216,1.48549) -- (-0.85352,-2.06788);
+\draw[lake,semithick] (0.85956,2.08612) -- (-1.19611,-1.48160);
+\draw[lake,semithick] (0.51627,2.68798) -- (-1.53939,-0.89415);
+\draw[lake,semithick] (0.17227,3.29108) -- (-1.88336,-0.30552);
+\draw[lake,semithick] (-0.17244,3.89542) -- (-2.22802,0.28429);
+\draw[rust,semithick,dashed] (2.22577,-0.30911) -- (-0.17244,3.89542);
+\draw[rust,semithick,dashed] (1.53785,-1.48399) -- (-0.86044,2.68678);
+\draw[rust,semithick,dashed] (0.85267,-2.65419) -- (-1.54562,1.48309);
+\draw[rust,semithick,dashed] (0.17020,-3.81977) -- (-2.22802,0.28429);
+\fill (1.71129,-0.59998) circle (1.1pt);
+\fill (1.02473,-1.77489) circle (1.1pt);
+\fill (0.34090,-2.94512) circle (1.1pt);
+\fill (1.37042,-0.00478) circle (1.1pt);
+\fill (0.68384,-1.18444) circle (1.1pt);
+\fill (-0.00000,-2.35939) circle (1.1pt);
+\fill (1.02885,0.59162) circle (1.1pt);
+\fill (0.34226,-0.59282) circle (1.1pt);
+\fill (-0.34158,-1.77250) circle (1.1pt);
+\fill (0.68660,1.18923) circle (1.1pt);
+\fill (0.00000,0.00000) circle (1.1pt);
+\fill (-0.68384,-1.18444) circle (1.1pt);
+\fill (0.34365,1.78805) circle (1.1pt);
+\fill (-0.34295,0.59401) circle (1.1pt);
+\fill (-1.02678,-0.59520) circle (1.1pt);
+\fill (-0.00000,2.38810) circle (1.1pt);
+\fill (-0.68660,1.18923) circle (1.1pt);
+\fill (-1.37042,-0.00478) circle (1.1pt);
+\fill (-0.34435,2.98937) circle (1.1pt);
+\fill (-1.03095,1.78565) circle (1.1pt);
+\fill (-1.71474,0.58683) circle (1.1pt);
+
+\end{scope}
+\end{tikzpicture}
+\caption{The point \(u_0=1/4+i\sqrt3/4\) and a magnification of the
+two families of rays near \(u_0\) for \(m=1800\). The solid edges
+fix \(\alpha\), the dashed edges fix \(\beta\). The function \(\Phi\)
+is positive on the edges and negative at the dots. Each dot gives
+\(mD^2\) zeros.}\label{fig:rays}
+\end{figure}
+Write \(\sigma=(0.35\cdot0.49)^m\).
+At every \(c\in\mathcal C_m\) we have \(\Phi(c)\le-\sigma\).
+On an edge of constant \(\alpha\) we have
+\[
+          \Phi(u)\ge2(0.49)^{2m}-(0.35\cdot0.51)^m\ge\sigma.
+\]
+On an edge of constant \(\beta\), \(t\) is negative real, giving
+\(\Phi(u)\ge\sigma\) again. We need the sign on the entire edge
+because a path between two centers is free to move in both variables.
+
+\subsection{How to get a square from holomorphic functions}
+The expression in \eqref{eq:Phi3} involves an imaginary part.
+We can obtain its square by taking two holomorphic coordinates.
+Indeed
+\[
+ |1+v/\sqrt2|^2+|1-v/\sqrt2|^2=2+|v|^2,\qquad
+ |v|^2-\operatorname{Re}v^2=2(\operatorname{Im}v)^2.
+\]
+Subtracting \((v^2+t)/4\) in both coordinates supplies the missing
+real parts. More precisely, if
+\[
+       w_\pm=\pm v/\sqrt2-(v^2+t)/4 ,
+\]
+then
+\begin{equation}\label{eq:pair}
+          |1+w_+|^2+|1+w_-|^2
+               =2+\Phi(u)+\tfrac18 |v^2+t|^2 .
+\end{equation}
+The opposite signs cancel the first-order terms. We use the remaining
+coordinate to specify \(u\). It will have modulus very close to one.
+
+We can now see the difficulty with the degree. We would like each
+of the last two coordinates to have \(D\) choices with these same
+moduli. Prescribing \(y_\pm^D=(1+w_\pm)^D\) is too expensive in degree.
+It suffices to retain the terms through order two, counting \(v\) as
+order one and \(t\) as order two.
+
+\begin{proof}[Proof of Proposition~\ref{prop:three}]
+In coordinates \(Z=(x,y_+,y_-)\) set
+\[
+ u=e^{10m}(x^m-1),\qquad
+ A_\pm(u)=1\pm\frac{Dv}{\sqrt2}+\frac{D(D-2)}4 v^2-\frac D4 t .
+\]
+Let
+\begin{equation}\label{eq:fm}
+ f_m(Z)=\left(e^D(y_+^D-A_+),\,e^D(y_-^D-A_-),\,
+             e^{-D^2}\prod_{c\in\mathcal C_m}(u-c)\right).
+\end{equation}
+The first two coordinates have degree at most \(2D\). On \(B_{aR}\)
+we have \(|u|\le e^{O_a(m)}\), so these coordinates have norm
+at most \(e^{O_a(D)}\). The third coordinate has modulus at most
+\(\exp(-D^2+O_a(m^3))\). The coefficient of \(y_+^D\) in the
+first coordinate gives the lower bound in \eqref{eq:threegrowth}
+by Cauchy's estimate.
+
+We claim that uniformly for angles in \(\overline Q\) and
+\(\|f_m(Z)\|\le e^{D/2}\),
+\begin{equation}\label{eq:radius3}
+                 \|Z\|^2-3=\Phi(u)+o(\sigma).
+\end{equation}
+Let \(H=0.51^m\). Since \(|v|\le H\), \(|t|\le H^2\) and \(DH\to0\),
+the binomial theorem gives
+\[
+      (1+w_\pm)^D=A_\pm+O(D^3H^3),\qquad
+      y_\pm^D=A_\pm+O(e^{-D/2}).
+\]
+All these powers lie in the disk of radius \(1/2\) about one.
+The principal \(D\)-th root has derivative \(O(1/D)\) there, and
+takes \((1+w_\pm)^D\) to \(1+w_\pm\), since
+\(D|\arg(1+w_\pm)|=o(1)\). All the roots have the same modulus.
+Also \(|x|^2=1+O(e^{-10m}/m)\). By \eqref{eq:pair} the error in
+\eqref{eq:radius3} is
+\[
+ O\big(H^4+D^2H^3+e^{-D/2}/D+e^{-10m}/m\big)=o(\sigma),
+\]
+where we used \(0.51^3<0.35\cdot0.49\).
+
+The last equation in \eqref{eq:fm} sets \(u=c\) for some
+\(c\in\mathcal C_m\). Each such \(c\) gives \(m\) choices of
+\(x\) and \(D\) choices of each \(y_\pm\). All these zeros are
+simple, as is seen by taking the last equation first in the
+Jacobian. They lie strictly inside \(B_R\) by \eqref{eq:radius3}.
+No point of \(E(f_m,R,e^{D/2})\) projects onto an edge of one
+of the quadrilaterals. The preimage of its interior is therefore
+relatively open and closed in this set. On that preimage divide each
+coordinate by the principal root of its power. The resulting triple
+of roots of unity is continuous and takes finitely many values.
+Thus distinct choices at a center also belong to different components.
+This gives \eqref{eq:threecount} since
+\[
+              \#\mathcal C_m\cdot mD^2\asymp m^2\cdot mD^2=D^{7/2}.
+\]
+The proof of separation used only the first two coordinates. Replacing
+the third by zero gives the assertion about degree \(2D\).
+
+Finally fix a triple of roots of unity. Let \(u\) run over the inverse
+image of \(Q\), using this triple times the principal roots of
+\(1+e^{-10m}u,A_+(u),A_-(u)\). This gives a connected set on
+which the first two coordinates of \(f_m\) vanish and the third has
+modulus less than one. On this set \(\|Z\|^2\le3+O(0.51^{2m})\)
+by the same expansion. Since \(0.51^2<e^{-1}\), the set lies in
+\(B_{R+e^{-m}}\) for large \(m\). It contains every zero with this
+triple. There are \(mD^2=D^{5/2}\) triples, proving \eqref{eq:threejoin}.
+\end{proof}
+
+Two different changes in the problem are worth comparing.
+Enlarging the target ball by the factor \(e^{D/2}\) leaves the count
+unchanged. Enlarging the source ball by \(e^{-\sqrt D}\) reduces
+the count by at least a factor of order \(D\). This is the reason
+for averaging in the source radius.
+
+\section{The construction in higher dimensions}\label{sec:lower}
+
+Fix \(n\ge3\) and an integer \(1\le p\le\lfloor n/3\rfloor\).
+For an integer \(t\) tending to infinity put
+\begin{equation}\label{eq:lower-scales}
+ k=n-3p,\quad s=p+k,\quad m=t^s,\quad b=t^p,\quad
+ D=mb,\quad \varepsilon=e^{-10m},\qquad
+ \gamma=\frac{ps}{p+s}.
+\end{equation}
+Constants in this section may depend on \(n,p\). In particular
+\(m^p=b^s=D^\gamma\) and \(m=o(D)\).
+
+\begin{proposition}\label{prop:finite-lower}
+For all sufficiently large \(t\) there are polynomial maps
+\(f_t\colon\C^n\to\C^n\) of degree \(O_n(D)\) such that for each
+fixed \(a>1\),
+\[
+ \log \mu(f_t,a\sqrt n)=O_{a,n}(D),\qquad
+ \zeta(f_t,\sqrt n,1)\ge c_n D^{n+\gamma}.
+\]
+\end{proposition}
+
+Here is the reason for the choice of scales.
+There are \(p\) parameter planes. The \(2p\) angles in these planes
+give order \(m^{2p}\) cells. We use \(2p\) coordinates with \(D\)
+root choices each to obtain the analogue of \eqref{eq:pair}.
+That leaves \(s=n-2p\) coordinates with \(m\) root choices each.
+If we could give all of these coordinates \(D\) choices, we
+would start with \(D^n\) choices before counting the cells.
+Using \(m\) instead of \(D\) in \(s\) coordinates costs a factor
+\(b^s\). We shall arrange that \(b^s=m^p\), leaving a gain of
+\(m^p=D^\gamma\). For \(n=3\) this reduces to \(D=m^2\).
+
+There are two constraints to check. Both the degree and the
+logarithm of the sum of the absolute values of the coefficients
+must be \(O_n(D)\).
+
+\subsection{The angular cells}
+Use the same rectangle \(Q\) and the same pair of angles
+\eqref{eq:angle} in each parameter plane. In particular
+\(|u_i|\) and \(|u_i-1/2|\) both lie in \([0.49,0.51]\).
+
+For each \(1\le i\le p\), use the grid of open intervals for \(\alpha_i\)
+with centers \(\pi j/m\) and half-width \(\pi/(2m)\).
+For \(\beta_i\) use the same grid if \(i<p\). For \(\beta_p\) use
+centers \(2\pi j/m\) and half-width \(\pi/m\). Here \(j\) ranges over
+integers. Keep only rectangles whose closure lies in our fixed
+rectangle. Write \(\mathcal G_i\) for their inverse images in the
+\(u_i\)-plane and \(\mathcal G=\prod_{i=1}^p\mathcal G_i\) for the family
+of product cells. They are pairwise disjoint and
+\(|\mathcal G|\asymp m^{2p}\). For \(G\in\mathcal G\) let \(u_G\)
+be the point corresponding to its center in angle coordinates.
+
+Define a column vector \(v\in\C^{2p-1}\) and a scalar \(\nu\) by
+\[
+ v=\big((u_i^m,(u_i-1/2)^m)_{i<p},\,u_p^m\big)^{\top},
+ \qquad \nu=(u_p-1/2)^m .
+\]
+Let \(E\) be a real \(2p\times(2p-1)\) matrix whose columns form an
+orthonormal basis of the orthogonal complement of the all-ones vector.
+Put
+\begin{equation}\label{eq:angular-target}
+ w=Ev,\qquad B=\frac{\sum_{\ell=1}^{2p-1}v_\ell^2+0.35^m\nu}{4p},
+ \qquad A_j=1+D(w_j-B)+\binom D2 w_j^2
+       \quad (1\le j\le2p).
+\end{equation}
+All \(A_j\) have total degree at most \(2m\) in \(u\).
+The matrix in \eqref{eq:angular-target} plays the role of the
+two opposite signs in \eqref{eq:pair}. The entries of each column sum to zero, so the
+linear terms in \(w\) cancel in the sum of squared moduli. The scalar \(B\) then converts each of the first \(2p-1\)
+angular tests into a nonnegative square. More precisely, set
+\begin{equation}\label{eq:lower-sign}
+ \Phi(u)=2\sum_{\ell=1}^{2p-1}(\operatorname{Im}v_\ell)^2
+                      -0.35^m\operatorname{Re}\nu,\qquad
+ \sigma=(0.35\cdot 0.49)^m .
+\end{equation}
+Since \(E\) preserves both \(\sum v_\ell^2\) and \(\sum |v_\ell|^2\),
+\[
+  \sum_{j=1}^{2p}|1+w_j-B|^2=2p+\Phi(u)+2p|B|^2.
+\]
+At every center \(\Phi(u_G)\le-\sigma\). On a boundary face
+belonging to one of the first \(2p-1\) angles,
+\(\Phi\ge 2(0.49)^{2m}-(0.35\cdot 0.51)^m\ge\sigma\) for large \(m\).
+On the two remaining faces \(\nu\) is negative real, so \(\Phi\ge\sigma\).
+In particular the sign tests apply on the entire boundary of each cell.
+
+\subsection{Representing the powers by monomials}
+If we substituted \(u_i=e^{10m}(x_i^m-1)\) into a polynomial of
+degree \(2m\), we would get a polynomial of degree as large as
+\(2m^2\). For \(n>3p\) this exceeds our degree bound. Instead we
+represent a monomial by its quotients and remainders with respect
+to several coprime integers. The quotients use the first \(p\)
+coordinates. For the remainders we have only \(k\) more coordinates,
+so we store one remainder from each plane in a single exponent by
+the Chinese remainder theorem.
+
+Choose \(pk\) pairwise coprime positive integers \(a_{il}\asymp_n t\),
+\(1\le i\le p,\ 1\le l\le k\). One may take the least powers at least
+\(t\) of distinct fixed primes. Write
+\[
+ a_i=\prod_{l=1}^k a_{il},\qquad b_l=\prod_{i=1}^p a_{il}.
+\]
+Then \(a_i\asymp t^k\) and \(b_l\asymp b\).
+We use empty products equal to \(1\) and empty sums equal to \(0\).
+For \(k=0\) the construction below simply has \(U_i=u_i\) and no
+\(V_l\) coordinates.
+
+On the set where all coordinates are nonzero consider the relations
+\begin{align}
+ U_i&=u_i^{a_i},\qquad
+ V_l=\prod_{i=1}^p u_i^{a_i/a_{il}},\label{eq:lower-param}\\
+ C_l(U)&=\prod_{i=1}^p U_i^{b_l/a_{il}},\qquad
+ R_l=V_l^{b_l}-C_l(U)=0.\label{eq:lower-recurrence}
+\end{align}
+They give a bijection between nonzero \(u\)-tuples and the nonzero
+solutions of \eqref{eq:lower-recurrence}. In fact, for fixed \(U\),
+there are \(\prod_i a_i=\prod_l b_l\) choices on each side.
+If two choices of the \(u_i\) give the same \(V\), their ratios
+\(\xi_i\) satisfy \(\xi_i^{a_i}=1\) and
+\(\prod_i \xi_i^{a_i/a_{il}}=1\) for every \(l\).
+For fixed \(l\) these factors have pairwise coprime orders, so all are
+\(1\). Since \(\gcd_l(a_i/a_{il})=1\) when \(k>0\), the choices agree.
+
+We record the inverse explicitly. For a monomial \(u^L\) with
+\(L_i\ge0\) and \(\sum L_i\le2m\) take \(0\le d_l<b_l\) satisfying
+\[
+        d_l(a_i/a_{il})\equiv L_i\pmod {a_{il}}
+                          \qquad(1\le i\le p).
+\]
+These choices exist by the Chinese remainder theorem. The integers
+\[
+     h_i=\frac{L_i-\sum_l d_l a_i/a_{il}}{a_i}
+\]
+satisfy
+\[
+     -\sum_l b_l/a_{il}\le h_i\le 2m/a_i=O_n(b),\qquad
+     u^L=\prod_i U_i^{h_i}\prod_l V_l^{d_l}.
+\]
+Integrality follows by reducing the numerator modulo each \(a_{il}\).
+Taking the \(p\) unit multi-indices gives a continuous inverse on the
+nonzero locus.
+
+Define
+\[
+  J(U)=\prod_i U_i^{\,1+4\sum_l b_l/a_{il}}.
+\]
+Replace each monomial of \(A_j\) by the indicated Laurent monomial
+and multiply by \(J\) to obtain a polynomial \(N_j(U,V)\). Thus on
+\eqref{eq:lower-param}, \(N_j=J A_j\). Every \(N_j\) is divisible by
+\(\prod_i U_i\). The polynomials \(R_l,J,N_j\) have degrees \(O_n(b)\)
+in \((U,V)\) and sums of absolute coefficients at most \(e^{O_n(m)}\).
+For the last estimate, \((u_i-1/2)^m\) has coefficient sum
+\((3/2)^m\), the coefficient sum is submultiplicative, and replacing
+monomials and collecting equal terms can only decrease this bound.
+
+\subsection{Equations and separation in the ball}
+Use \(Z=(x_1,\ldots,x_s,y_1,\ldots,y_{2p})\) in \(\C^n\), and set
+\[
+ U_i=\frac{x_i^m-1}{\varepsilon},\qquad
+ V_l=\frac{x_{p+l}^m-1}{\varepsilon}.
+\]
+Define the \(n-p=k+2p\) polynomial equations by their left sides
+\begin{equation}\label{eq:lower-P}
+ P(Z)=\big((R_l)_{1\le l\le k},\,
+                   (J y_j^D-N_j)_{1\le j\le 2p}\big).
+\end{equation}
+After substitution, their degrees are \(O_n(D)\) and their
+coefficient sums are at most \(e^{O_n(D)}\), since each substituted
+variable has degree \(m\) and coefficient sum \(2e^{10m}\).
+
+We need a projection onto the \(u\)-coordinates even for approximate
+solutions. Wherever \(U_i\ne0\) and
+\[
+     T_l=V_l^{b_l}/C_l(U),\qquad |T_l-1|\le1/2
+\]
+for every \(l\), put \(\widetilde V_l=V_l T_l^{-1/b_l}\), using the
+principal branch. Define \(u=u(Z)\) by the continuous inverse
+of \eqref{eq:lower-param} at \((U,\widetilde V)\).
+We will need to follow the parameter continuously while a point moves
+in a sublevel set. The purpose of the correction from \(V_l\) to
+\(\widetilde V_l\) is to put this point back on the exact monomial
+relations without choosing new roots along a path.
+
+Let \(\mathcal A\) denote the closed set where the modulus of each
+coordinate of \(Z\) lies in \([1/2,2]\). For \(G\in\mathcal G\) let
+\(W_G\) be the open set in the interior of \(\mathcal A\) on which
+\(U_i\ne0\), all \(|T_l-1|<1/2\) and \(u(Z)\in G\).
+
+\begin{proposition}\label{prop:traps}
+Suppose \(\mathcal E\subset B_{\sqrt n}\) and
+\(\|P\|_\infty\le e^{-3D/4}\) on \(\mathcal E\cap\overline{W_G}\) for each \(G\)
+(in particular it suffices to assume this on \(\mathcal E\cap\mathcal A\)).
+For sufficiently large \(t\), each connected subset of \(\mathcal E\)
+meeting \(W_G\) lies entirely in \(W_G\). On that subset all the
+choices of roots for \(x_i^m\) and \(y_j^D\) are constant.
+\end{proposition}
+\begin{proof}
+On \(W_G\), the bounds on the moduli of \(u_i\) give
+\[
+ |U_i|,\ |\widetilde V_l|,\ |C_l(U)|,\ |J(U)|
+              \ \ge\ e^{-O_n(m)} .
+\]
+Indeed the exponents of \(u_i\) in \(C_l\) are
+\(a_i b_l/a_{il}=O_n(t^{s-1})\), and those in \(J\) are
+\(a_i(1+4\sum_l b_l/a_{il})=O_n(m)\).
+These quantities also have modulus at most \(1\), and \(|V_l|\le2\).
+Thus for each fixed \(t\) the projection extends continuously to
+\(\overline{W_G}\), with \(u\in\overline G\).
+
+On this closure impose \(\|P\|_\infty\le e^{-3D/4}\).
+Equation \eqref{eq:lower-recurrence} yields
+\[
+ |T_l-1|+|V_l-\widetilde V_l|\le e^{-3D/4+O_n(m)} .
+\]
+The first derivatives of \(N_j\) on the polydisk of radius \(2\)
+are bounded by \(e^{O_n(m)}\) by the degree and coefficient estimates.
+Comparison with \(N_j(U,\widetilde V)=J A_j(u)\) now gives
+\[
+ |y_j^D-A_j(u)|\le e^{-3D/4+O_n(m)}\le e^{-D/2}.
+\]
+In particular \(x_i^m=1+O(\varepsilon)\) and \(y_j^D=1+o(1)\).
+
+Write \(h=0.51^m\). Uniformly on the same set,
+\(|w_j|=O_n(h)\), \(|B|=O_n(h^2)\), and \(Dh=o(1)\).
+The binomial expansion of \((1+w_j-B)^D\) differs from \(A_j\) by
+\(O_n(D^3h^3)\), including the omitted quadratic cross terms.
+On the disk \(|z-1|\le1/2\) the principal \(D\)-th root has derivative
+\(O(1/D)\). It takes \((1+w_j-B)^D\) to \(1+w_j-B\) because the
+argument of \(1+w_j-B\) is \(o(1/D)\). All the roots have the same
+modulus. As \(|x_i|^2=1+O(\varepsilon/m)\), this proves
+\begin{equation}\label{eq:lower-norm}
+ \|Z\|^2-n=\Phi(u)+O_n\big(h^4+D^2h^3+e^{-D/2}/D+
+                                \varepsilon/m\big)=\Phi(u)+o(\sigma).
+\end{equation}
+Here \(0.51^3<0.35\cdot 0.49\), and \(D/m\to\infty\).
+
+A point of \(\mathcal E\cap\partial W_G\) cannot have a coordinate
+of modulus \(1/2\) or \(2\), or have \(|T_l-1|=1/2\), by the preceding
+estimates. The remaining possibility \(u\in\partial G\) contradicts
+\eqref{eq:lower-sign} and \eqref{eq:lower-norm} inside \(B_{\sqrt n}\).
+Hence \(W_G\cap\mathcal E\) is relatively open and closed in \(\mathcal E\).
+The powers \(x_i^m,y_j^D\) lie in \(|z-1|<1/2\) there. Each coordinate
+divided by the principal root of its power takes values continuously
+in a finite set, proving the assertion about root choices.
+\end{proof}
+
+\begin{lemma}\label{lem:lower-lifts}
+For all sufficiently large \(t\) and each \(G\) there are
+\(m^sD^{2p}\) points in \(W_G\cap B_{\sqrt n}^\circ\)
+with \(u=u_G\), \(P=0\), one for each choice of roots.
+The same statement holds with \(P=h\), where \(h\) depends only on
+\(x_1,\ldots,x_p\) and \(\|h\|_\infty\le e^{-3D/4}\) at the initial
+choices of these coordinates. In particular one may take every entry
+to be \(-e^{-D}x_1^{-D}\).
+\end{lemma}
+\begin{proof}
+Take \(u=u_G\) and set \(U_i=u_i^{a_i}\). Choose the \(m\) roots
+of \(1+\varepsilon U_i\) independently for \(x_i\), \(i\le p\),
+and keep them fixed. Now \(h\) is fixed. Define
+\[
+ V_l=\left(\prod_i u_i^{a_i/a_{il}}\right)
+                (1+h_l/C_l(U))^{1/b_l}
+\]
+with the principal root in the last factor. Then \(R_l=h_l\) and
+the projected point is exactly \(u_G\). Choose all \(m\) roots of
+\(1+\varepsilon V_l\) for \(x_{p+l}\) and all \(D\) roots of
+\((N_j+h_{k+j})/J\) for \(y_j\). The estimates in the proof of
+Proposition~\ref{prop:traps} use only the closed angle and \(T_l\)
+conditions and the residual bounds. They show that all these powers
+are close to \(1\), so the points belong to \(W_G\).
+By \eqref{eq:lower-norm} and the center inequality, all lie strictly
+inside the ball. Finally \(x_1^D=(1+\varepsilon U_1)^b=1+o(1)\),
+which gives the indicated special case.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:finite-lower}]
+Take \(f_t=e^D(P,0,\ldots,0)\), appending \(p\) zeros. Its degree and
+growth follow from the bounds after \eqref{eq:lower-P}. Moreover,
+fixing \(x=0\) gives \(|J|\ge1\), so the coefficient of \(y_1^D\)
+gives \(\mu(f_t,a\sqrt n)\ge e^D\) by the one-variable Cauchy estimate.
+The set \(B_{\sqrt n}\cap\{\|f_t\|\le1\}\) satisfies
+Proposition~\ref{prop:traps}. Thus all selected points with \(h=0\)
+in Lemma~\ref{lem:lower-lifts} belong to different components. We obtain
+\[
+ \zeta(f_t,\sqrt n,1)\ge c_n m^{2p}m^sD^{2p}
+                 =c_n D^n\frac{m^{2p}}{b^s}=c_n D^{n+\gamma}.
+\]
+\end{proof}
+
+\section{One map with only simple zeros}\label{sec:entire}
+We would like to multiply one rescaled polynomial for each of the
+radii. There are two things to check. Near the scale at which we
+use a factor, the earlier factors must be bounded away from zero.
+The later factors must be close to one. A high power of the first
+coordinate lets us achieve both. We first construct a map of
+exponential type.
+In this section \(D,m,p,s,P\) refer to the preceding construction at one
+scale. The \(p\) free parameters will be fixed at selected values by
+\(p\) extra equations. Write \(Z=(x,y)\).
+
+\subsection*{Factors and persistence at one scale}
+Let \(\mathcal X_i\) be the set of distinct \(m\)-th roots of
+\(1+\varepsilon u_i^{a_i}\) for the selected grid centers in coordinate \(i\),
+and set \(H_i(X)=\prod_{\xi\in\mathcal X_i}(X-\xi)\).
+There are \(O(m^3)\) roots, all of modulus below \(2\). Define the factors
+\[
+  L_j(Z)=1+e^D x_1^D P_j(Z)\quad (j\le n-p),\qquad
+  L_{n-p+i}(Z)=L_1(Z)+e^{-D^8}x_1^D H_i(x_i)\quad(i\le p).
+\]
+By Lemma~\ref{lem:lower-lifts},
+using residuals \(-e^{-D}x_1^{-D}\) in every row, we get a zero for
+each selected center and each tuple of labels. In fact, hold the
+first \(p\) coordinates at their designated roots. First solve the
+\(k\) equations for \(V_l^{b_l}\) by choosing the roots closest to
+the unperturbed \(V_l\). These equal
+\(V_l(1-e^{-D}x_1^{-D}/C_l)^{1/b_l}\) with the principal correction.
+Then solve the \(2p\) equations for \(y_j^D\).
+The estimates used to prove separation put all these zeros strictly in
+the ball and inside their cells with the prescribed labels.
+They are simple. Subtract the first row from each of the last \(p\)
+Jacobian rows. These differences fix \(x_1,\ldots,x_p\) by simple
+univariate roots. The remaining diagonal blocks in the \(x_{p+l}\)
+and \(y_j\) variables are nonsingular since \(V_l,J,x_{p+l},y_j\ne0\).
+
+Choose an integer \(A=A(n)\) so large that \(AD\) exceeds the total degree
+of every one of the first \(n-p\) factors. Add a nonzero term
+\(\eta_j x_1^{AD}\), with \(|\eta_j|<e^{-D^2}\), to each of those factors.
+Allow also a separate complex constant \(\gamma_j\) added to every factor,
+with \(|\gamma_j|<e^{-D}\). Make these changes as small as needed
+for all the finitely many simple zeros just selected to persist,
+by the implicit function theorem. This preserves strict membership in
+their cells, the ball, and the open regions giving their labels. After the
+\(\eta_j\) have been fixed, there is a nonempty open disk of allowed
+\(\gamma_j\) about zero for each row. Denote the changed factors by
+\(\widetilde L_j\).
+
+On the annulus \(\mathcal A\), whenever \(|x_1^m-1|\le 2\varepsilon\),
+the inequalities \(|\widetilde L_j|\le2\) for \(j\le n-p\) imply
+\(\|P\|_\infty\le e^{-3D/4}\) for all sufficiently large \(D\), since \(x_1^D=(x_1^m)^b=1+o(1)\).
+This is exactly the condition needed on the closures of the traps.
+
+\subsection*{Products and growth}
+Take a sequence \(D_\ell\) of allowable scales, at least doubling, to be
+thinned further. In each coordinate form the product
+\[
+              F_j(Z)=\prod_{\ell\ge1}\widetilde L_{j,\ell}(Z/D_\ell).
+\]
+For \(D=D_\ell,\ v=T/D\) and \(|Z|\le T\), the deviations from \(1\)
+are bounded by
+\begin{equation}\label{dev}
+ e^{-D}+e^{C_nD}v^D(1+v)^{AD}
+       +e^{-D^8}v^D(2+v)^{C_nm^3}.
+\end{equation}
+For \(v\le v_0(n)\) small enough the bound is at most \(e^{-D/2}\)
+for large \(D\). Thus the products converge locally uniformly,
+and on a compact set only finitely many factors can contribute zeros.
+For the other indices, the logarithm of one plus \eqref{dev} is at most
+\[
+           C_n\{D(1+\log^+v)+\log^2(2+v)\}.
+\]
+Indeed \(m\le D\), and \(-D^8+C_n D^3\log(2+v)\le C'_n\log^2(2+v)\)
+by completing the square. Summing over the at least doubling scales
+\(D\le T/v_0\) gives \(O_n(T+\log^3(2+T))\) by the convergent series
+\(\sum_{l\ge0}(1+l)2^{-l}\). It follows that
+\(\log(1+\mu(F,T))=O_n(1+T)\).
+
+Each of the first \(n-p\) factors at a fixed scale now has a unique
+leading monomial, a pure \(x_1\)-power. Its modulus tends uniformly to
+infinity on \(t\mathcal A\) as \(t\to\infty\), uniformly over the
+allowed constant changes. Choose each scale so large that all earlier
+factors in these rows have modulus at least \(1\) on \(D_\ell\mathcal A\).
+Require also \(D_{\ell+1}/D_\ell\ge2\sqrt n/v_0\). Starting sufficiently
+far out, the product of the later factors has modulus at least \(1/2\)
+there by \eqref{dev}. Consequently
+\[
+          |F_j(D_\ell Z)|\ge \tfrac12|\widetilde L_{j,\ell}(Z)|
+             \qquad(Z\in\mathcal A,\ j\le n-p).
+\]
+Apply Proposition~\ref{prop:traps} to the unit sublevel of
+\(F(D_\ell\,\cdot)\) inside \(B_{\sqrt n}\). The selected zeros remain
+in distinct components, giving the claimed count at \(r_\ell=\sqrt n D_\ell\).
+
+\subsection*{All zeros can be taken simple}
+The scales and the disks of allowed constants are fixed first,
+and every requirement above holds uniformly over those disks.
+Finally choose the allowed constants independently with absolutely
+continuous laws on their disks. For any \(n\) distinct factors, Sard's
+theorem applied to the map consisting of their unshifted polynomials
+shows that almost surely every common zero is regular. For \(n+1\)
+distinct factors the image has measure zero in \(\C^{n+1}\), so almost
+surely there are no common zeros. Both assertions hold simultaneously
+for the countably many tuples. Fix such a choice. At a common zero of
+the products exactly one factor vanishes in each coordinate. All the
+remaining products are nonzero there by absolute convergence of the
+tails. The Jacobian rows are consequently nonzero multiples of the
+rows of a nonsingular matrix. This proves the assertion about simplicity. Choosing a maximizing
+\(p\) in \eqref{eq:lower-scales} proves the first assertion of Theorem~\ref{thm:lower}.
+
+\subsection*{Prescribing slow growth}
+We prove the second assertion of Theorem~\ref{thm:lower}
+in a slightly more precise form. Let \(\omega:[1,\infty)\to[1,\infty)\) be any
+nondecreasing function tending to infinity. There is a single entire
+map \(G\) with simple zeros and
+\[
+ \log(1+\mu(G,T))\ll_n \omega(T)\log^2(2+T)\quad (T\ge1)
+\]
+such that for every fixed \(a>1\), along a sequence \(r_\ell\to\infty\),
+\[
+       \zeta(G,r_\ell,1)\gg_{a,n}
+                      \big(\log\mu(G,ar_\ell)\big)^{n+g_n}.
+\]
+For instance \(\omega(T)=1+\log\log(e+T)\) gives order zero.
+
+To see this, replace the spatial scales \(D_\ell\) in the arguments of
+the factors by
+\[
+       S_\ell=\exp(D_\ell/A_\ell),\qquad
+       A_\ell=1+\sum_{i<\ell}D_i^3.
+\]
+At each step \(A_\ell\) is already fixed. Take \(D_\ell\) large enough
+that \(\omega(v_0 S_\ell)\ge A_\ell\), \(v_0 S_\ell>1\) and
+\(S_\ell/S_{\ell-1}\to\infty\), imposing the same separation and
+earlier-factor requirements as before at these spatial scales.
+The convergence and separation arguments only use \eqref{dev} with
+\(v=T/S_\ell\) and these requirements. In particular the count at
+\(r_\ell=\sqrt n S_\ell\) is at least \(c_nD_\ell^{n+g_n}\).
+
+For \(v_0 S_\ell\le T<v_0 S_{\ell+1}\), all earlier factors together
+cost at most \(C_n A_\ell\log(2+T)\) in logarithmic growth by their
+degree and coefficient bounds. The later factors cost \(O_n(1)\).
+The current factor costs at most
+\[
+       C_n\big[D_\ell(1+\log^+(T/S_\ell))+\log^2(2+T/S_\ell)\big]
+\]
+as above. Since \(D_\ell=A_\ell\log S_\ell\) and
+\(A_\ell\le\omega(T)\), this gives the global bound. At
+\(T=a\sqrt n S_\ell\) the same estimates give \(O_{a,n}(D_\ell)\)
+for the total logarithmic growth, proving the claim. The maps are nonconstant since they have simple zeros.
+We can first replace \(\omega\) by its minimum with
+\(1+\log\log(e+T)\) to ensure order zero.
+
+One may even impose \(\log(1+\mu(G,T))=O_n(\log^2(2+T))\) if
+one only seeks to exclude every exponent strictly below \(n+g_n\).
+Take \(S_\ell=\exp D_\ell\), with \(D_\ell\ge A_\ell^\ell\).
+On the same intervals the earlier and current costs are each
+\(O_n(\log^2(2+T))\), since \(A_\ell\le D_\ell\). At the comparison
+radius the cost is \(O_{a,n}(A_\ell D_\ell)\), hence at most
+\(O_{a,n}(D_\ell^{1+1/\ell})\). The count still exceeds
+\(c_nD_\ell^{n+g_n}\), which suffices for every smaller exponent.
+
+\section{Choosing one level of one coordinate}
+\label{sec:lossless-slice}
+The point of the next argument is that one can choose a level before
+knowing which component it is supposed to meet. Along a radius starting
+near a zero, a polynomial approximation has to cross many small
+levels before it can leave the sublevel set. On a positive proportion
+of those crossings it cannot travel far in the disk metric. A short
+crossing forces at least one coordinate image to have appreciable area
+on the scale of that level. We first prove the assertion about area.
+
+Normalize the outer comparison radius \(R\) to \(1\), put
+\(M=\mu(f,a)\), \(L=\log(M/\delta)\), and let \(1/2\le r\le1\).
+Only sufficiently large \(L\), depending on \(a,n\), is needed.
+Take \(P\) of degree \(D=O_{a,n}(L)\) with
+\[
+ \sup_{B_1}\left\|P-4\sqrt n f/\delta\right\|\le e^{-L}.
+\]
+The radial Taylor estimate gives this with
+\(D=\lceil (2L+\log(4\sqrt n/(a-1)))/\log a\rceil\) for large \(L\).
+An arbitrarily small generic perturbation is possible after increasing
+\(D\) by a constant. Write \(\|\cdot\|_\infty\) for the maximum of the
+coordinate moduli and \(\|\cdot\|\) for the Euclidean norm.
+
+\begin{lemma}\label{lem:disk-area}
+Given \(n\) and \(A>0\) there is \(\eta=\eta(n,A)>0\) with the following
+property. Let \(h\colon\D\to\C^n\) be holomorphic on the unit disk,
+\(\|h(0)\|_\infty\le1/2\), and let \(W\) be the component of
+\(\{\|h\|_\infty<1\}\) containing \(0\). If
+\(\operatorname{area}(h_i(W))\le\eta\) for every \(i\), then
+\(W\) contains \(\{|z|\le\tanh A\}\).
+\end{lemma}
+
+\begin{proof}
+Put \(E_i=h_i(W)\) and \(c_i=h_i(0)\). On \(\overline\D\) set
+\[
+ v_i(w)=4|w-c_i|^2+\frac8\pi\int_{E_i}
+               \log\frac{2}{|w-\xi|}\,d\operatorname{area}(\xi).
+\]
+These functions are continuous and nonnegative. For a nonconstant
+coordinate \(E_i\) is open and \(v_i\) is harmonic there, since the
+distributional Laplacian of \(\log(2/|w-\xi|)\) is \(-2\pi\delta_\xi\).
+For a constant coordinate the composition with \(h_i\) is constant.
+Thus \(V=\sum_i v_i\circ h_i\) is harmonic on \(W\) and is at least
+\(1\) on \(\partial W\cap\D\), where some \(|h_i|=1\).
+The logarithmic kernel is locally integrable and the integral at
+\(c_i\) is bounded by integrating over a disk of area \(\eta\)
+centered there, since the kernel decreases radially. In particular
+\(V(0)\le C n\eta(1+|\log\eta|)\) for \(0<\eta<1\).
+
+Suppose \(W\) misses a point of \(|z|\le\rho=\tanh A\).
+The segment from \(0\) to that point gives some \(i\) and
+\(|z_0|\le\rho\) with \(|h_i(z_0)|\ge1\). At each radius
+\(s\in I=[(1+\rho)/2,(3+\rho)/4]\) there is a point \(\xi_s\)
+with \(|\xi_s|=s\) and \(|h_i(\xi_s)|\ge1\), by the maximum principle.
+One may take the smallest qualifying angle in \([0,2\pi]\), a Borel
+choice since the projection of each compact set of qualifying pairs
+with angle at most a fixed number is compact. The function
+\[
+ U(z)=\int_I \log\left|\frac{1-\overline{\xi_s}z}{z-\xi_s}\right|\,ds
+\]
+is harmonic on \(W\), continuous on \(\overline\D\), and zero on the
+unit circle. Indeed its nonnegative integrand is bounded by
+\(\log(2/||z|-s|)\), whose integral over \(0<s<1\) is less than
+\(4\) and whose integral near \(s=|z|\) is uniformly small.
+Continuity follows by truncation, and harmonicity follows by the
+mean value property since every \(\xi_s\) lies outside \(W\).
+We have \(0\le U\le4\) and \(U(0)=\int_I\log(1/s)\,ds>0\).
+The minimum principle applied to \(V-U/4\), using the nonnegative
+boundary lower limits also at \(\partial\D\), gives
+\(V(0)\ge U(0)/4\). This is impossible for sufficiently small
+\(\eta(n,A)\).
+\end{proof}
+
+\begin{proposition}\label{prop:lossless-slice}
+Let
+\[
+ \mathcal T=\{2^{-j}:j\in\mathbb Z,\ e^{-L/2}\le2^{-j}\le e^{-L/4}\}.
+\]
+Choose \(i\) uniformly in \(\{1,\ldots,n\}\) and \(t\) uniformly in
+\(\mathcal T\), independently. Conditionally on \(t\), choose \(b\)
+by normalized area in \(\{|b|<t\}\). Write
+\(X_{i,b}=\{P_i=b\}\) and let \(N_{i,b}(r)\) count the connected
+components of
+\[
+      X_{i,b}\cap\{\|P\|_\infty<1\}\cap B_r^\circ
+\]
+containing a point with \(\|P\|<1/8\). For every
+\(1/2\le r\le1\),
+\[
+       \zeta(f,r,\delta)\le 1+C_n\,\mathbb E_{i,b}N_{i,b}(r),
+\]
+with the same law of \((i,b)\) for the entire interval.
+\end{proposition}
+
+\begin{proof}
+For any zero \(z\in B_r\), move to \(x=(1-e^{-3L})z\).
+Cauchy's estimate bounds the derivative of \(4\sqrt n f/\delta\)
+on \(B_1\) by \(C_{a,n}e^L\), so the segment stays in
+\(\{\|f\|<\delta\}\) and \(\|P(x)\|_\infty\le2e^{-L}\).
+The point \(x\) lies in a component \(D_x\) of
+\[
+                \{\|P\|_\infty<1\}\cap B_r^\circ .
+\]
+This open set lies in \(\{\|f\|<\delta\}\). Hence choosing one zero
+per original component gives distinct \(D_x\). At most one contains
+the origin. For every other \(D_x\), the radial path from \(x\)
+to \(0\) reaches \(\|P\|_\infty=1\).
+
+Parametrize this path in the disk \(\xi\mapsto r\xi x/\|x\|\)
+by hyperbolic length, using \(|d\xi|/(1-|\xi|^2)\). Its length is
+at most \(\operatorname{arctanh}(1-e^{-3L})\le2L\).
+For each \(t\in\mathcal T\) consider the interval between the first
+hitting times of \(t/2\) and \(t\) by \(\|P\|_\infty\) on the path.
+All intervals exist, since \(2e^{-L}< e^{-L/2}/2\) for large \(L\),
+and their interiors are disjoint. As \(\#\mathcal T\ge L/4\) for
+large \(L\) and the total length is at most \(2L\), at least half of them have length at most \(32\).
+
+For such an interval, precompose the disk parametrization by a disk
+automorphism sending \(0\) to the first hitting point of \(t/2\) in
+disk coordinates, then compose with \(P/t\) to obtain \(h\).
+The endpoint at level \(t\) has new modulus at most \(\tanh 32\)
+by invariance of the disk metric. The component \(W\) of
+Lemma~\ref{lem:disk-area} maps under the source parametrization into
+\(D_x\cap\{\|P\|_\infty<t\}\), since the path before level \(t\)
+belongs to \(D_x\). The endpoint is outside \(W\).
+The contrapositive of the lemma therefore gives some \(i\) with
+\[
+ \operatorname{area}\big(P_i(D_x\cap\{\|P\|_\infty<t\})\big)
+        >\eta(n,32)t^2 .
+\]
+Thus \(X_{i,b}\) meets this part of \(D_x\) with probability at
+least \(\eta(n,32)/(2\pi n)\) under the stated law.
+At the point of intersection \(\|P\|<\sqrt n\,e^{-L/4}<1/8\).
+Different \(D_x\) hit by a single slice give different components
+on that slice. Summing the probabilities proves the assertion.
+The counts are measurable by semialgebraic triviality \cite[Theorem 5.22]{Coste} applied to
+the family with its marked subset \(\{\|P\|<1/8\}\).
+For almost every \(b\) the slice is smooth or empty by Sard's theorem.
+\end{proof}
+
+\section{The distance of a zero from the sphere}\label{sec:depth}
+We first use the slice to prove Theorem~\ref{thm:interior}.
+At distance \(h\) from the unit sphere an invariant ball of fixed
+small radius has width of order \(h\) in the complex normal
+direction and of order \(\sqrt h\) in the complex tangential directions.
+Covering by ordinary Euclidean balls of radius \(h\) would lose this
+distinction. The computation below uses the invariant volume directly.
+
+\begin{proof}[Proof of Theorem~\ref{thm:interior}]
+
+Scale \(R=1\) and use the polynomial of Section~\ref{sec:lossless-slice}
+with \(D\asymp_{a,n} L\) for large \(L\). Start the radial path argument
+at one zero per counted component in the smaller open ball of radius
+\(1-h/2\). Use the same inward shift as before, now in this smaller
+ball. For every component except possibly one, with probability bounded
+below a regular slice meets its polynomial component at a point with
+\(\|P\|<1/8\) and \(|z|<1-h/2\). On returning to the unit ball
+these hits still give distinct components of
+\[
+                X\cap B_1^\circ\cap\{\|P\|_\infty<1\},
+\]
+since a connection there would connect the original zeros inside
+\(\{\|f\|\le\delta\}\cap B_1\).
+
+Each point obtained in this way has squared depth
+\(1-|z|^2\ge h/2\). It remains to count disjoint components on
+one slice.
+
+Let \(k=n-1\), \(\mathbb B=B_1^\circ\), and
+write \(\omega=dd^c|z|^2\), with any fixed positive normalization
+of \(dd^c\). On the unit ball take the invariant form
+\(\omega_H=dd^c[-\log(1-|z|^2)]\). It is invariant because a ball
+automorphism interchanging \(x\) and \(0\) transforms \(1-|z|^2\)
+into \((1-|x|^2)(1-|z|^2)/|1-\langle z,x\rangle|^2\).
+For each hit \(x\), apply this automorphism in the source and translate
+the target by \(-P(x)\) in the graph of \(P|_X\).
+The component through the origin in a small fixed Euclidean ball in
+the product has volume bounded below by a dimensional constant. Indeed the transformed graph is closed in a neighborhood of that
+ball. For completeness, let \(V(t)\) be the volume of the part of
+this component in the concentric ball of radius \(t\). On a complex
+submanifold of complex dimension \(k\) the intrinsic Laplacian of
+the ambient squared norm is \(4k\), as is seen by taking its complex
+Hessian on an orthonormal tangent frame. The divergence theorem
+and coarea give
+\[
+      2kV(t)=t\int_{\{|w|=t\}}\big|\nabla |w|\big|\,dA
+                   \le tV'(t)
+\]
+at regular radii, with intrinsic gradients and integration on the
+component. The critical locus of the radius away from zero has
+measure zero by real analyticity and the Laplacian identity. Thus
+coarea gives absolute continuity on compact subintervals and
+\(V(t)/t^{2k}\) is nondecreasing. Its limit at zero is the volume of
+the unit ball in \(\C^k\). Since \(\omega_H\ge\omega\), this
+piece of the original graph has mass at least \(c_n\) in the product
+metric \(\omega_H+\omega_{\rm target}\). The formula for the
+automorphism places it in \(|z|\le1-c h\), \(\|P\|_\infty<1\),
+and the pieces are disjoint.
+
+For any smooth affine algebraic \(q\)-fold \(V\) and \(s<1\),
+\[
+   \int_{V\cap B_s}\omega_H^q=(1-s^2)^{-q}
+                              \int_{V\cap B_s}\omega^q .
+\]
+For \(q>0\) apply Stokes at a regular radius. On the boundary the
+potential's first differential \(d^c[-\log(1-|z|^2)]\) restricts
+to \((1-s^2)^{-1}d^c|z|^2\), and the term containing \(d|z|^2\)
+in the second differential vanishes after restriction.
+Approximation gives the required upper bound at other radii, and
+\(q=0\) is just counting.
+
+Expand \((\omega_H+P^*\omega_{\rm target})^k\) on \(X\).
+For a term with \(j\) target differentials, integrate first on
+the fibers of the corresponding \(j\) coordinates of \(P\),
+by the coarea formula for differential forms. For almost every target
+value the fiber is empty or smooth of degree at most \(D^{j+1}\)
+by B\'ezout. Its Euclidean volume in the unit ball is
+\(O_n(D^{j+1})\), by summing coordinate projections with multiplicity.
+The target ranges over a bounded polydisk. Using the identity above,
+the total mass is at most
+\[
+        C_n\sum_{j=0}^k D^{j+1} h^{-(k-j)}
+           \ll_n D^n+D h^{-(n-1)} .
+\]
+This bounds the hit count on every regular slice. Averaging finishes
+the proof for large \(L\), and \eqref{eq:bppss} handles
+the bounded range.
+\end{proof}
+
+\section{Holomorphic graphs on an algebraic variety}\label{sec:charts}
+
+For the average we will have to count components in balls of many
+different radii. A single holomorphic graph, if it extends a little
+farther and both the graph and the map on it are bounded, allows a
+Taylor approximation whose degree depends on the required accuracy
+alone. We therefore count such graphs. The useful estimate is the
+factor \(\rho^2\) in the exceptional volume. It comes from integrating
+an area estimate on complex lines.
+
+We use Euclidean volume in the real dimension of the manifold being
+measured. A regular complete intersection is given by equations whose
+differentials are independent everywhere on their common zero set.
+
+\begin{proposition}\label{prop:charts}
+Let \(X\subset\C^n\) be a regular complete intersection of complex
+dimension \(k\ge1\), defined by \(n-k\) polynomials of degrees at most
+\(D\ge1\). Let \(P:\C^n\to\C^n\) be polynomial of degree at most \(D\).
+For \(0<\rho<1/8\), the set
+\[
+             \{z\in X: |z|\le1,\ \|P(z)\|_\infty\le1\}
+\]
+is covered, apart from an exceptional set of volume at most
+\(C_nD^{n-k+1}\rho^2\), by the images of \(B^k_{1/2}\) under at most
+\[
+                  C_n D^{n-k+1}\rho^{-2(k-1)}\begin{cases}\log(2/\rho),&k=1,\\1,&k\ge2\end{cases}
+\]
+holomorphic embeddings \(\phi:B^k_2\to X\). On the full open ball
+\(B^k_2\subset\C^k\) we have
+\(\sup (|\phi|+\|P\circ\phi\|_\infty)\le C_n\).
+\end{proposition}
+
+\subsection*{Projection and chart radius}
+Use orthogonal projections \(\pi:\C^n\to\C^k\), writing the coordinates
+as \((v,y)\in\C^k\times\C^{n-k}\). We may take \(\pi|_X\) finite
+and proper. In fact, the projective closure of \(X\) meets the
+hyperplane at infinity in dimension at most \(k-1\). A generic
+projection has projectivized kernel disjoint from this set, so
+\(|\pi z|\ge c_\pi|z|\) on \(X\) for \(|z|\) large. The fibers are
+compact affine algebraic sets, hence finite. No bound on \(1/c_\pi\)
+will be needed.
+
+At a regular point of the projection, put \(S=dy/dv\) on the local
+graph. If \(H=0\) defines \(X\), then
+\[
+                    S=-(H_y)^{-1}H_v.
+\]
+Thus its entries have a common denominator \(\det H_y\) and
+numerators of degree at most \((n-k)(D-1)\), as does the denominator.
+For \(k=n\) omit \(S\) and use the identity projection.
+A family of at most \(\binom nk\) such projections suffices to
+ensure that at each point some projection is regular with
+\(\|S\|_\infty\le M_n\), using the entrywise maximum norm. Indeed,
+by Cauchy--Binet some coordinate projection has absolute complex
+Jacobian on the tangent plane at least \(\binom nk^{-1/2}\).
+We can perturb all coordinate projections slightly to have the
+properness above while keeping half this lower bound for at least
+one of them on each tangent plane.
+
+Fix one projection, and write \(T=(S,P)\) for the list of scalar
+functions. At a regular point \(x\) define \(a(x)\) to be the supremum
+of radii \(s>0\) for which the local inverse through \(x\) extends to
+a holomorphic section over \(B^k(\pi x,s)\), with values in the regular
+locus and with
+\(\|T-T(x)\|_\infty<1\) on its image. We first show that for fixed
+\(M\ge1\) and any \(s>0\),
+\begin{equation}\label{eq:charts-bad}
+\vol\{x\in X:\ |x|\le M,\ \|T(x)\|_\infty\le M,\ a(x)<s\}
+          \ \le\ C_{n,M} D^{n-k+1}s^2 ,
+\end{equation}
+where only regular points are included. These tests are measurable.
+For example, existence of a section on a slightly larger ball than
+a specified one can be tested on the connected component of the
+preimage of the larger ball through \(x\). The section has open and
+relatively closed image there, so the test is precisely bijectivity,
+regularity and the variation bound on that component. Semialgebraic
+cell decomposition in families gives measurability, also for the
+line tests below.
+
+\subsection*{From balls to lines}
+Given a unit direction \(e\in\C^k\), make the same inverse test over
+the disk \(\pi x+\{we:|w|<As\}\), retaining all entries of \(S\).
+For a sufficiently large dimensional constant \(A\), if \(a(x)<s\)
+the disk test fails in at least half the directions, in normalized
+rotation-invariant measure.
+
+Indeed, suppose at least half the directions pass the test. For
+each scalar entry of \(T-T(x)\) on the inverse germ, its homogeneous
+Taylor term \(p_j\) of degree \(j\ge1\) then satisfies
+\(|p_j(e)|\le(As)^{-j}\) in those directions by Cauchy's estimate.
+By homogeneity the same bound holds on at least half of the unit
+ball. On the whole ball it follows that
+\[
+                       |p_j|\le (C_n/(As))^j .
+\]
+To see this, use real polar coordinates about a maximum point of
+\(|p_j|\) in the closed ball. Some segment of length at most \(2\)
+from it meets the indicated set in length at least \(c_n>0\).
+Choose \(j+1\) ordered points in the closure of this intersection
+spaced by at least \(c_n/(2j)\), using quantiles of length.
+Lagrange interpolation on the segment costs at most
+\((4j/c_n)^j 2^j/j!\le C_n^j\) at the maximum point.
+
+Taking \(A\) large, all entries extend to the ball of radius \(s\)
+with variations less than \(1/2\). The extended slope matrix is
+integrable, since the mixed derivative identities hold on the germ.
+Integrating it recovers the graph, which satisfies \(H=0\) by the
+identity theorem, as well as all the prescribed \(P\)-identities.
+Its projection is the identity in the graph coordinates, hence is
+regular. This proves the assertion.
+
+\subsection*{A disk estimate on the curve slices}
+For fixed \(e\), slice the base by lines \(\ell=b+\C e\), \(b\perp e\).
+For almost every \(b\), the set \(C=X\cap\pi^{-1}(\ell)\) is empty
+or is a smooth regular complete intersection curve by Sard's
+theorem. The map \(p=\pi|_C:C\to\ell\) is finite and proper.
+Since \(b\) is a regular value of the \(k-1\) transverse base
+coordinates on \(X\), these coordinates have independent
+differentials on \(X\) along \(C\), so a point is critical for \(p\)
+exactly when it is critical for \(\pi|_X\).
+
+The total ramification of \(p\) over the affine line, counted with
+orders, is at most \(C_nD^{n-k+1}\). Indeed, on \(C\) its ramification
+divisor is cut out by \(\det H_y\). In a local chart use the \(n-1\)
+equations of \(C\) and a local parameter as ambient coordinates.
+The determinant obtained by adjoining the last base coordinate
+to those equations is a nonzero constant times \(\det H_y\), and
+in the new coordinates is a unit times the derivative of \(p\).
+No component is vertical, so B\'ezout gives the bound.
+Also, writing \(dA\) for plane area, we have
+\begin{equation}\label{eq:charts-energy}
+ \sum_{f\ \mathrm{entry\ of}\ T}
+       \int_C f^*\!\left(\frac{dA(w)}{(1+|w|^2)^2}\right)
+              \le C_nD^{n-k+1}.
+\end{equation}
+In fact the \(f\)'s are meromorphic on the curve. Their constant
+restrictions have zero area, and each generic level on the other
+components has at most \(C_nD^{n-k+1}\) points by clearing the
+denominator and applying B\'ezout. The area formula gives
+\eqref{eq:charts-energy}.
+
+Set \(r=As\) and take a regular value \(v\in\ell\) with no critical
+value on the circle of radius \(2r\) about \(v\). In the preimage of
+the disk of radius \(2r\), the number of points over \(v\) lying in
+components of degree at least two is at most twice the ramification
+in this disk. Indeed, on a connected component of degree \(d\) the
+monodromy of the punctured disk is transitive. Its generators around
+the branch values can together be written with as many transpositions
+as the ramification there, by splitting each cycle of length \(e'\)
+into \(e'-1\) transpositions. Transitivity requires at least \(d-1\).
+Integrating the count in \(v\) therefore costs at most
+\(C_nD^{n-k+1}r^2\).
+
+Each remaining point lies on a single holomorphic sheet over the
+larger disk. If \(\|T(x)\|_\infty\le M\) and the disk test at radius
+\(r\) fails, some scalar \(f\) on that sheet changes by at least
+\(1\) within radius \(r\). Its spherical area over radius \(2r\)
+is at least \(c_M>0\). Here is a verification. The spherical
+derivative \(g=|f'|/(1+|f|^2)\) is at least \(c_M/r\) somewhere
+within radius \(r\), by the spherical distance from \(f(v)\) to
+the complement of its unit disk. Maximize
+\((3r/2-|w-v|)g(w)\) on the closed disk of radius \(3r/2\), at \(w_0\),
+and put \(G=g(w_0)\). On a disk of radius \(\eta_M/G\) about \(w_0\)
+the derivative \(g\) is at most \(2G\), for sufficiently small
+\(\eta_M>0\). After a spherical rotation sending \(f(w_0)\) to \(0\),
+the rotated function is holomorphic and bounded by \(1\) there,
+since its spherical displacement is at most \(2\eta_M\).
+Its derivative at the center has modulus \(G\). The mean-value
+inequality for the squared derivative now gives the area bound.
+
+For each \(v\) these degree-one sheets are disjoint. Integrating in
+\(v\) and using Tonelli, each point of \(C\) is charged over at most
+a disk of area \(4\pi r^2\) in the base. By \eqref{eq:charts-energy}
+the integral of the number of failures over \(v\), including the
+branched components, is at most \(C_{n,M}D^{n-k+1}r^2\).
+Integrate also over \(|b|\le M\) and average over \(e\).
+Since a point of the set in \eqref{eq:charts-bad} fails the disk
+test in at least half the directions, its projected volume with
+multiplicities is at most twice the average over \(e\) of the
+projected volume of the failures in direction \(e\), and this
+average was just bounded. Its volume in \(X\) differs by
+a factor bounded in terms of \(n,M\), since \(S\) is bounded there.
+This proves \eqref{eq:charts-bad}.
+
+\subsection*{Counting the charts}
+Apply \eqref{eq:charts-bad} to the finite list of projections. It
+remains to cover the test points having \(\|S\|_\infty\le M_n\) and
+\(a(x)\ge\rho\) for one fixed projection. For a scale \(s\le1\)
+consider those with \(s\le a(x)<2s\). Partition the base into
+half-open cubes of diameter at most \(s/16\). With \(v_0\) the center
+of such a cube, restrict the sections through the test points to
+\(B^k(v_0,s/2)\). Two such graphs over the same ball are disjoint
+or identical by local uniqueness at any intersection and the
+identity theorem. Each distinct graph gives the required chart by
+the change of base variable \(v=v_0+(s/4)w\). Its half-ball covers
+the corresponding points over the cube. Both the graph and its
+\(P\)-values are uniformly bounded by the slope and variation tests.
+
+For counting, take the smaller patches over \(B^k(v_0,s/8)\).
+Each has volume at least \(c_n s^{2k}\), and the patches have bounded
+overlap by using cubes of a fixed side length comparable to \(s\).
+Every point \(z\) in such a patch has bounded \(|z|\), bounded
+\(\|T(z)\|_\infty\), and \(a(z)\le C_n s\). Indeed, a section
+through \(z\) of radius greater than \(C_n s\) agrees with the
+original graph on the smaller ball by uniqueness. It therefore
+contains the original test point \(x\), and Cauchy's estimate on
+\(T-T(z)\) gives variation less than \(1\) from \(T(x)\) throughout
+\(B^k(\pi x,2s)\) if \(C_n\) is large. This contradicts \(a(x)<2s\).
+By \eqref{eq:charts-bad}, with enlarged fixed constants, the number
+of graphs is thus at most \(C_n D^{n-k+1}s^{-2(k-1)}\).
+
+Take dyadic scales starting at \(\rho\) until the scale reaches
+\(1/2\). For the remaining points of radius at least \(1/2\), use
+the same cube construction at that fixed scale and bound the
+number of graphs over each cube by the fiber degree \(D^{n-k}\).
+The scale sum is geometric when \(k\ge2\) and has \(O(\log(2/\rho))\)
+equal terms when \(k=1\). This proves Proposition~\ref{prop:charts}. \hfill\(\square\)
+
+\section{Packing components at different radii}\label{sec:packing}
+
+Suppose a component first appears when the squared radius is \(s\)
+and remains separate until \(s+h\). Halfway through this interval
+it has a point of squared depth \(h/2\). Two such intervals need
+not overlap. Consequently the balls used to count the corresponding
+components need not have the same radii. The next proposition is
+formulated for precisely this situation. Throughout this section we
+take components in \emph{open} balls.
+
+\begin{proposition}\label{prop:packing}
+Let \(X,P,D,k\) be as in Proposition~\ref{prop:charts}. Suppose the
+sets \(U_i\) are pairwise disjoint and each \(U_i\) is a connected
+component of
+\[
+       X\cap\{\|P\|_\infty<1\}\cap\{|z|<r_i\},
+                  \qquad 0<r_i\le1.
+\]
+Suppose each contains \(x_i\) with
+\(\|P(x_i)\|_\infty\le1/4\) and \(r_i^2-|x_i|^2\ge h\), where
+\(0<h\le1\). Then the number of sets is at most
+\begin{equation}\label{eq:pack}
+ C_n\left(D^n\Lambda^{2k+1}
+             +D^{n-k+1} h^{1-k}\Lambda^2\right),
+            \qquad \Lambda=1+\log(2/h).
+\end{equation}
+\end{proposition}
+
+We prove the estimate by decreasing the dimension of the containing
+variety. For this purpose replace \(1/4\) in the hypothesis in
+dimension \(k\) by
+\[
+                b_k=\frac14+\frac{n-k}{4n}.
+\]
+Each step will use at most \(b_{k-1}-b_k=1/(4n)\) of this allowance.
+
+There are two ways to count a component. If a coordinate function
+or a slope has a large image on part of it, we can cut that part
+by one more equation. Otherwise a projection of the component must
+have large volume. The next elementary observation is what allows
+us to pass from small images to large volume.
+
+\subsection*{An elementary harmonic majorant}
+Let \(U\) be an open subset of the real unit ball of dimension
+\(m\ge2\), containing \(0\). There is a continuous nonnegative
+function \(B\) on the closed unit ball which is harmonic on \(U\),
+satisfies \(B(w)\ge |w|^2\) everywhere there, and has
+\(B(0)\to0\) uniformly as the volume of \(U\) tends to zero.
+Indeed take
+\[
+    B(w)=|w|^2+2m\int_U K_m(w-v)\,dv ,
+\quad
+ K_m(v)=
+ \begin{cases}
+  (2\pi)^{-1}\log(2/|v|),&m=2,\\[2pt]
+  |v|^{2-m}/((m-2)|\mathbb S^{m-1}|),&m>2 .
+ \end{cases}
+\]
+The kernel is nonnegative at distances at most \(2\) and satisfies
+\(-\Delta K_m=\delta_0\), giving harmonicity on \(U\).
+Local integrability gives continuity by splitting off a small ball
+about the singularity, and the same split gives the assertion at
+the origin. We apply this construction to holomorphic open maps
+taking values in the unit ball. The scalar maps used below pull
+back harmonic functions to pluriharmonic functions. For the vector
+map we use only a translation and dilation in local coordinates.
+
+\subsection*{A component either has volume or admits a slice}
+Fix one \(U_i\), and write
+\[
+    d(z)=r_i^2-h/2-|z|^2,\quad
+    J=2+\lceil\log_2(2/h)\rceil,\quad
+    \sigma=1/(4nJ),\quad R=c_n\sqrt h ,
+\]
+where \(c_n>0\) is sufficiently small. Start at \(x=x_i\).
+At every step \(d_0=d(x)\ge h/2\). Choose one of the projections
+\(\pi\) from the proof of Proposition~\ref{prop:charts} with
+\(\|S(x)\|_\infty\le M_n\). On the regular locus take the component
+\(\Omega\) through \(x\) cut out by
+\begin{equation}\label{eq:pack-cut}
+ \begin{gathered}
+ d(z)>0,\qquad |\pi z-\pi x|<R,\\
+ \|S(z)-S(x)\|_\infty<1,\qquad
+ \|P(z)-P(x)\|_\infty<\sigma .
+ \end{gathered}
+\end{equation}
+If some point of \(\Omega\) has \(d\ge2d_0\), move \(x\) to such
+a point and repeat, choosing a fresh projection when needed. Since
+\(d\le1\), there are fewer than \(J\) steps including the last.
+Throughout, \(\|P\|_\infty\le b_{k-1}\) on the closures of the
+regions used. Those closures are compact in \(U_i\) by connectedness,
+the strict margins in the original inequalities and closedness of \(X\).
+They remain in the regular locus of the corresponding projection
+because the bounded graph slopes give a uniform lower bound on the least
+singular value of the tangent projection, which persists at limits.
+
+On the last \(\Omega\) we have \(0<d<2d_0\). The function
+\[
+                        d(z)+C|\pi z-\pi x|^2
+\]
+is subharmonic in the local coordinates \(\pi z\) for a dimensional
+constant \(C\). Indeed on a graph \((v,y(v))\) the Laplacian of
+\(|z|^2\) is \(4(k+\|dy/dv\|_{\rm HS}^2)\), bounded in view of
+\eqref{eq:pack-cut}. Choose \(c_n\) so that \(CR^2\le d_0/2\).
+
+Apply the harmonic majorant to the images of \(\Omega\) under
+the maps
+\[
+ \frac{\pi z-\pi x}{R},\qquad
+ S_{\alpha\beta}(z)-S_{\alpha\beta}(x),\qquad
+ \frac{P_j(z)-P_j(x)}{\sigma},
+\]
+omitting constant maps. Write \(B_\nu\) for the resulting majorants
+and \(T_\nu\) for the normalized maps. At each boundary point of
+\(\Omega\), either \(d=0\) or some \(|T_\nu|=1\), since the projection
+stays regular there. Therefore on the boundary
+\[
+ d(z)+C|\pi z-\pi x|^2
+      \le CR^2+2d_0\sum_\nu B_\nu(T_\nu(z)).
+\]
+The right side is harmonic in the same local coordinates, so the
+inequality holds at \(x\) by the maximum principle. In particular
+\(\sum_\nu B_\nu(0)\ge1/4\). No global injectivity of the projection
+on \(\Omega\) is needed. At least one normalized image consequently
+has volume bounded below by a positive dimensional constant.
+Undoing the normalization gives one of the following alternatives.
+\begin{enumerate}
+\item \(\vol(\Omega)\ge\vol(\pi\Omega)\ge c'_n h^k\), by the projection area formula.
+\item Some scalar entry of \(S\) or \(P\) maps \(\Omega\) onto a
+set of plane area at least \(c'_n\Lambda^{-2}\).
+\end{enumerate}
+In both cases all points of \(\Omega\) satisfy
+\(r_i^2-|z|^2>h/2\) and \(\|P(z)\|_\infty\le b_{k-1}\).
+
+\subsection*{Counting the volume alternative}
+Use Proposition~\ref{prop:charts} with \(\rho=\sqrt h\,\Lambda/32\).
+This is less than \(1/8\) since \(\sqrt h\,\Lambda\le2\) on \((0,1]\).
+The regions \(\Omega\) in the first alternative are disjoint.
+Those contained in the exceptional set number at most
+\(C_nD^{n-k+1} h^{1-k}\Lambda^2\) by the exceptional volume bound.
+For each remaining one choose a point in a half-ball chart image.
+
+Fix a chart \(\phi\). We show that the number of sets assigned
+to it is \(O_n(\Lambda^{2k})\), including all choices of \(r_i\).
+Truncate the Taylor series of \(\phi\) and \(P\circ\phi\) about
+\(0\) to obtain polynomial maps \(A,B\) of degrees \(O_n(\Lambda)\) and
+\(O_n(1)\), respectively. Only the approximation of the squared
+source norm needs accuracy of order \(h\).
+The bounds on \(B_2^k\) and Cauchy's estimate on complex lines
+allow the errors on the closed unit ball to satisfy
+\[
+  \big|\,|A|^2-|\phi|^2\,\big|\le h/32,\qquad
+                  \|B-P\circ\phi\|_\infty\le 1/32.
+\]
+For \(N=\lceil C_n\Lambda\rceil\) consider the real polynomial
+on \(\R^{2k}\)
+\[
+ \Psi(w)=|A(w)|^2+
+     \sum_{j=1}^n |4B_j(w)/3|^{2N}
+     +(4|w|/3)^{2N}+\ell(w),
+\]
+where \(\ell\) is a generic real linear form of norm at most \(h/32\).
+At a chosen preimage \(w_i\) in the half-ball,
+\(\|B(w_i)\|_\infty\le17/32\), so choosing \(C_n\) large bounds the
+sum of all powered terms by \(h/32\) there. Thus
+\(\Psi(w_i)<r_i^2-h/4\). The set in the closed unit ball where
+\(\Psi\le r_i^2-h/4\) misses its boundary sphere, and throughout
+this set
+\[
+                    |\phi|< r_i,\qquad \|P\circ\phi\|_\infty<1.
+\]
+Indeed, the nonnegative terms sum to less than \(1\), so
+\(\|B\|_\infty<3/4\), and the errors in \(|\phi|^2\) and the
+linear perturbation together cost at most \(h/16\).
+
+The component of that compact sublevel through \(w_i\) has a
+minimum below the threshold, necessarily an interior critical
+point of \(\Psi\). Its image under \(\phi\) lies in \(U_i\).
+Disjointness therefore assigns distinct critical points to the
+chosen components even when the thresholds differ. By Sard's
+theorem one can take the linear perturbation so all critical
+points are nondegenerate. They are then isolated solutions of
+the complexified gradient equations, which are \(2k\) equations in
+\(2k\) complex unknowns. The degree of \(\Psi\) is
+\(O_n(\Lambda)\), so B\'ezout bounds the number of isolated
+solutions by \(O_n(\Lambda)^{2k}\), the asserted bound.
+For \(k\ge2\), multiplication by the chart count costs at most
+\[
+  C_nD^{n-k+1}\rho^{-2(k-1)}\Lambda^{2k}
+      \le C'_nD^{n-k+1}h^{1-k}\Lambda^2 .
+\]
+For \(k=1\) the chart count has an extra logarithm, so the corresponding
+bound is \(C_nD^n\Lambda^3\). Each estimate also covers the regions
+entirely contained in the exceptional set.
+
+\subsection*{Slicing and the recurrence}
+It suffices to consider an arbitrary finite family. If \(m\) sets
+use the second alternative, a fixed scalar function \(f=N_0/Q_0\)
+works for at least a dimensional fraction of them, since the only
+possibilities are the coordinates of \(P\) and the slope entries of the finite list
+of projections. Both degrees are at most \(C_nD\), and \(Q_0\)
+is nonzero throughout each corresponding \(\Omega\). All the
+relevant images lie in a fixed bounded disk. Integrating their
+indicators, then excluding the null set of critical values of
+\(f\) on \(X\setminus\{Q_0=0\}\), gives a value \(w\) meeting at
+least \(c_n m\Lambda^{-2}\) of the regions transversely.
+
+The polynomial \(N_0-wQ_0\) thus has a regular zero on \(X\)
+inside each of those regions. A sufficiently small generic
+\(\epsilon\in\C\) preserves a hit in every selected open region
+by the implicit function theorem, and makes
+\[
+                Y=X\cap\{N_0-wQ_0=\epsilon\}
+\]
+a regular complete intersection of dimension \(k-1\), since by
+Sard's theorem almost every \(\epsilon\) is a regular value of
+\(N_0-wQ_0\) on \(X\). This perturbation controls possible singularities at
+the base locus of the rational function. In \(Y\) take the
+component through each new hit cut out by the original conditions
+\(\|P\|_\infty<1\), \(|z|<r_i\). It lies in \(U_i\) by connectedness.
+Hence the resulting family is again disjoint, with depth \(h/2\)
+and allowance \(b_{k-1}\).
+
+Let \(M_k(D,h)\) denote the supremum for these strengthened
+hypotheses in dimension \(k\) with the ambient dimension fixed.
+In dimension zero, \(M_0(D,h)\le D^n\) by B\'ezout. Thus
+\(M_1(D,h)\le C_nD^n\Lambda^3\). For \(k\ge2\) the two alternatives give
+\[
+ M_k(D,h)\le C_n D^{n-k+1}h^{1-k}\Lambda^2
+             + C_n\Lambda^2 M_{k-1}(C_nD,h/2).
+\]
+Iteration changes \(\Lambda\) by at most a dimensional additive constant.
+The dimension-one term contributes \(O_n(D^n\Lambda^{2k+1})\).
+The remaining terms are bounded, up to dimensional constants, by
+\[
+      D^n\Lambda^{2k}(Dh\Lambda^2)^{1-j},
+                   \qquad 2\le j\le k.
+\]
+This geometric sequence is bounded by the larger of its terms at
+\(j=1\) and \(j=k\), giving \eqref{eq:pack}. \hfill\(\square\)
+
+\section{Slicing near the critical values of a projection}\label{sec:translation}
+
+For hypersurfaces we can improve the packing estimate at small depths.
+Throughout this section \(n\ge4\), \(k=n-1\) and \(q=k-1=n-2\).
+Define
+\[
+         \alpha_q=2+\frac{2q}{q+1},\qquad
+         \beta_q=\frac{q^2}{q+1}.
+\]
+\begin{proposition}\label{prop:translation}
+In Proposition~\ref{prop:packing} suppose that \(X\) is a hypersurface,
+\(D\) is sufficiently large in terms of \(n\), and \(0<h\le D^{-2}\).
+Then the number of sets is at most
+\[
+             C_n D^{\alpha_q}h^{-\beta_q}\Lambda^{\alpha_q},
+                 \qquad\Lambda=1+\log(2/h).
+\]
+\end{proposition}
+
+A point with small chart radius projects near a hypersurface in the
+base. A random translation of that hypersurface meets a definite
+fraction of the projected regions, with the fraction depending on
+their depth and on the translation scale. We keep one extra coordinate
+to write the resulting slice using three equations of degree \(O_n(D)\).
+
+\subsection*{A projection estimate}
+Let \(Y\) be a smooth affine variety of complex dimension \(m\) and
+\(p:Y\to\C^k\) a proper holomorphic map with finite fibers.
+For \(y\in Y\), \(v=p(y)\) and \(s>0\), some projection onto \(m\)
+of the \(k\) coordinates maps
+\(p(Y)\cap B(v,s)\) onto a set of volume at least \(c_k s^{2m}\).
+Here and below the ball can be taken closed.
+
+To prove this, translate and rescale to \(v=0\), \(s=1\).
+The case \(m=0\) is immediate. When \(m>0\), take the component
+through \(y\) over the open half-ball. Its closure is compact and
+its boundary maps to the half-sphere. It cannot be an entire compact
+component of positive dimension. Apply the harmonic majorant of
+Section~\ref{sec:packing} to each nonconstant coordinate of \(2p\)
+on this component. The sum of the pullbacks is harmonic in local
+complex coordinates and is at least one at every boundary point.
+Hence at least one coordinate of \(p\) has image of area at least
+\(c_k\), by the estimate at the origin for the majorants.
+For almost every value in that image the level of this coordinate
+is a smooth manifold of dimension \(m-1\), by Sard's theorem.
+On it the remaining coordinates give a proper map with finite fibers.
+It still has no compact positive-dimensional complex submanifold,
+since the level lies in affine space. Apply induction with radius
+\(1/2\) about the image of a point over the open half-ball.
+This induction only uses closed complex submanifolds of affine space.
+One choice among the finitely many remaining projections works on a set
+of coordinate values of area at least a dimensional constant, by Fubini
+applied to the coordinate projections of the compact image in the unit
+ball. This proves the estimate.
+
+We record the translation consequence when \(m=k-1\). Suppose
+\(A\subset B(v_0,\sqrt h)\) is open of volume at least \(c h^k\),
+\(s\ge\sqrt h\), and \(p(Y)\) meets \(B(v_0,Cs)\). For a uniform
+translation vector \(a\) in a ball about zero of radius \((C+4)s\),
+\begin{equation}\label{eq:translation}
+         \Pr\{(p(Y)+a)\cap A\ne\varnothing\}\ge c' h/s^2,
+\end{equation}
+where \(c'\) depends only on \(c,C,k\).
+Indeed, take a compact part of \(p(Y)\) within distance \((C+1)s\)
+of \(v_0\) with projection of volume \(\ge c_k s^{2(k-1)}\) onto
+the first \(k-1\) coordinates after reordering. Write \(A_u\) for
+the last-coordinate fiber of \(A\). Some \(u\) has
+\(\operatorname{area}(A_u)\ge c''h\) by Fubini. For every projected
+point \(v'\) of the compact part, take a corresponding point \((v',w)\).
+Then the translations \((u-v',A_u-w)\) all work and lie in the specified
+ball. Integrating these lower bounds for the fiber areas of the open
+set of successful translations proves \eqref{eq:translation}.
+
+\subsection*{Locating the obstruction to a chart}
+Fix a projection \(\pi\) as in Section~\ref{sec:charts}, with coordinates
+\((v,y)\in\C^k\times\C\) and \(X=\{H=0\}\). Keep the notation
+\(T=(S,P)\), \(S=-H_v/H_y\) and \(a(x)\) from that section.
+At a point with \(\|T(x)\|_\infty\le M_n+1\) and \(a(x)<s\), there
+is a point of \(X\) projecting within \(C_ns\) of \(\pi x\) where one of
+the following polynomials vanishes.
+\[
+       H_y,\qquad P_j\pm B,\qquad H_{v_l}\pm B H_y,
+                     \qquad B=10(M_n+2).
+\]
+We can require that the polynomial is nonconstant on the connected
+component of \(X\) containing the witness.
+
+Indeed, if the larger base ball meets a critical value, use \(H_y\).
+It is generically nonzero on every component by finiteness of
+the projection and generic full rank. Otherwise properness gives
+a covering over that ball and hence a single inverse section through
+\(x\). If all entries of \(T\) on it omit both \(B\) and \(-B\), Montel's
+theorem on each complex line gives variation less than one in the
+ball of radius \(s\), for \(C_n\) sufficiently large. Here the
+functions are holomorphic, so they also omit infinity, and their
+central values are bounded. This contradicts the definition of
+\(a(x)\). Any level attained gives a polynomial nonzero at \(x\) and
+zero at the witness on the same section, as required.
+
+\subsection*{Proof of Proposition~\ref{prop:translation}}
+Consider an arbitrary finite family, and repeat the two alternatives
+of Section~\ref{sec:packing}. Put
+\[
+              s^2=(D^{-2}h^q\Lambda^{2q})^{1/(q+1)} .
+\]
+We have \(\sqrt h\le s<1/8\) for sufficiently large \(D\), uniformly
+in the asserted range, since \(h\log^2(2/h)\) tends to zero at zero.
+The scalar area alternative, by one slicing step and
+Proposition~\ref{prop:packing} in dimension \(q\), costs at most
+\[
+      C_n\bigl(D^n\Lambda^{2q+3}+D^3 h^{1-q}\Lambda^4\bigr).
+\]
+In the volume alternative keep the final point \(x\), the projection
+\(\pi\) and the region \(\Omega\) of that proof. In particular
+\(A=\pi(\Omega)\) lies in \(B(\pi x,\sqrt h)\) and has volume at
+least \(c_nh^k\), directly from the majorant argument.
+For the points with \(a(x)\ge s\) the chart count and polynomial
+minimum argument of Sections~\ref{sec:charts} and~\ref{sec:packing}
+give at most
+\begin{equation}\label{eq:good-translation}
+                 C_nD^2 s^{-2q}\Lambda^{2(q+1)}
+\end{equation}
+sets. We need only the charts for points of radius at least \(s\).
+
+Split the remaining family by projection and witness polynomial \(Q\),
+a bounded number of choices. Replace \(X\cap\{Q=0\}\) by
+\(Y=X\cap\{Q=\eta\}\) for one sufficiently small regular value \(\eta\).
+Each of the finitely many witnesses persists nearby by the open mapping
+theorem on its component. Thus \(Y\) is smooth of dimension \(q\)
+and its projection meets the indicated base balls with a slightly
+enlarged constant. The projection on \(Y\) is still proper with
+finite fibers.
+
+Apply \eqref{eq:translation} with \(p=\pi|_Y\). A single translation
+\(a\) gives hits for at least a fraction \(c_n h/s^2\) of the family.
+We can take \(a\) a regular value of
+\((z,z')\mapsto\pi z-\pi z'\) on \(X\times Y\) by Sard's theorem,
+using the probability bound with its constant halved. Thus the
+incidence equations define a regular complete intersection.
+Eliminate the \(k\) linear equations by writing
+\[
+ z=(v,y),\qquad z'=(v-a,w/\lambda),\qquad
+ H(z)=H(z')=0,\qquad Q(z')=\eta
+\]
+in \(\C^{n+1}\) with coordinates \((v,y,w)\).
+For every \(\lambda>0\) this is a regular complete intersection
+of dimension \(q\), of three degrees at most \(C_nD\).
+For each hit choose one pair with \(z\in\Omega\), and then choose
+\(\lambda\) small enough that all selected pairs have \(|w|^2<h/4\).
+This rescaling costs no degree.
+
+Use the original radii and the target \((P(z),0)\) on the incidence
+variety. Each selected point now has squared depth at least \(h/4\).
+The new components project into the old \(U_i\) by connectedness,
+so they are disjoint. The target bound at the hits is at most
+\(1/2\). Proposition~\ref{prop:packing} holds with this initial
+bound as well, by using allowances \(1/2+(q-j)/(8(n+1))\) in
+dimension \(j\le q\), step size \(1/(8(n+1)J)\), and replacing
+\(17/32\) in the polynomial argument by \(21/32<3/4\).
+Consequently the total contribution before translation is at most
+\begin{equation}\label{eq:bad-translation}
+       C_n\frac{s^2}{h}
+        \bigl(D^{n+1}\Lambda^{2q+1}+D^4 h^{1-q}\Lambda^2\bigr).
+\end{equation}
+Here the first term in parentheses is controlled by the second
+since \((Dh)^{q-1}\Lambda^{2q-1}\) is bounded for \(h\le D^{-2}\)
+and \(q\ge2\). The scalar area contribution is absorbed as well,
+since \(\Lambda^2/(D s^2/h)=(D^2h\Lambda^2)^{1/(q+1)}/D\)
+is at most \(C D^{2/(q+1)-1}\), because \(h\Lambda^2\le4\) for
+\(0<h\le1\). Finally the second contribution in
+\eqref{eq:bad-translation} and the expression in
+\eqref{eq:good-translation} have the same order,
+\(D^{\alpha_q}h^{-\beta_q}\Lambda^{\alpha_q}\), by the choice of
+\(s\). This proves Proposition~\ref{prop:translation}. \hfill\(\square\)
+
+\section{Integrating the count}\label{sec:average}
+We give the proof of Theorem~\ref{thm:average}. As the ball grows,
+several components can merge into one. When this happens we keep
+the first of their marked points, ordered by squared radius. This
+way a component contributes only for the time it remains separate.
+There is a small issue with this description. The polynomial
+approximation need not vanish at a zero of \(f\), so we first
+construct a finite list of marks that works at all radii.
+
+\subsection*{The marked points}
+Fix a regular nonempty slice \(X=X_{i,b}\) from
+Proposition~\ref{prop:lossless-slice} and put \(k=n-1\). Let
+\[
+       U_s=X\cap\{\|P\|_\infty<1\}\cap\{|z|^2<s\},\qquad 0<s\le1 .
+\]
+Choose a regular value \(\eta^2\) of \(\|P\|^2|_X\) with
+\(1/8<\eta<1/4\). We need a finite list of points in
+\(K=X\cap\{\|P\|\le\eta\}\) such that every component of
+\(K\cap\{|z|^2<s\}\), for every \(s\le1\), contains a listed point.
+One list of size \(O_n(D^{2n})\) suffices.
+
+Take the critical set of \(g(z)=|z|^2\) on \(X\)
+restricted to \(\|P\|<\eta\), and separately the critical set of
+\(g\) on \(X\cap\{\|P\|=\eta\}\). Both are given by a bounded
+number of real polynomial sign conditions of degree \(O_n(D)\) in
+\(2n\) real variables, using the minors of the augmented Jacobian.
+By the bound of Basu, Pollack and Roy for the components of
+realizable sign conditions \cite{BPR} they have
+\(O_n(D^{2n})\) connected components. Each is connected by piecewise
+smooth semialgebraic paths, so \(g\) is constant there. Choose one
+point per component, discarding those with \(g\ge1\).
+Any component of the strict sublevel on \(K\) attains its infimum
+of \(g\), by properness and relative closedness in the strict sublevel.
+It is relatively open there by local connectedness. A minimizer is
+therefore critical on its stratum, and the entire corresponding
+critical component lies in the same sublevel component. This proves
+the assertion, including when the critical points are nonisolated.
+
+\subsection*{When two components merge}
+Order the list by \(b_j=g(z_j)\), breaking ties once and for all.
+For \(s>b_j\) let \(j\) be active if the component of \(U_s\)
+containing \(z_j\) contains no earlier point. Once a point becomes
+inactive it cannot become active again. Its active interval has length
+\(\ell_j\le1-b_j\), with endpoints immaterial. Every component counted by
+\(N_{i,b}(\sqrt{s})\) contains a listed point, since it meets the
+smaller marked set. Thus, writing \(N\) for this slice count,
+\[
+        \int_0^1 N(\sqrt s)\,ds\le\sum_j\ell_j
+             =\int_0^1 \#\{j:\ell_j>h\}\,dh .
+\]
+For the indices with \(\ell_j>h\), take the component of \(U_{b_j+h/2}\)
+containing \(z_j\). These sets are pairwise disjoint. If two met,
+the one with earlier index would be contained in the later component by
+nesting, contradicting activity. Each listed point has squared radial
+depth \(h/2\) in its own set and satisfies \(\|P\|_\infty\le1/4\).
+
+\subsection*{Integrating the lengths}
+Consequently the integrand is bounded by \(C_nD^{2n}\) and also by
+\begin{equation}\label{tail}
+ C_n\left[D^n\Lambda^{2n-1}+D^2 h^{-(n-2)}\Lambda^2\right],
+           \qquad\Lambda=1+\log(2/h),
+\end{equation}
+by Proposition~\ref{prop:packing}. The first term of \eqref{tail} is
+integrable with cost \(O_n(D^n)\).
+For \(n=2\) the second one is as well. For \(n=3\) split at \(D^{-3}\).
+The short intervals cost \(O(D^3)\) and the remaining second term costs
+\(O(D^2\log^{3}(2D))=O(D^3)\).
+
+For \(n\ge4\) put \(q=n-2\), \(\alpha=\alpha_q\), \(\beta=\beta_q\)
+as in Section~\ref{sec:translation}. On \(D^{-2}\le h\le1\) the second term
+of \eqref{tail} has integral \(O_n(D^{2q}\log^2(2D))\).
+On \(0<h<D^{-2}\) use Proposition~\ref{prop:translation} at depth
+\(h/2\), together with the list bound. We obtain the integral
+\[
+ C_n\int_0^{D^{-2}}
+       \min\{D^{2n},\, D^\alpha h^{-\beta}\Lambda^\alpha\}\,dh.
+\]
+Split at
+\[
+ h_*=D^{-\tau}\log^{\lambda}(2D),\quad
+ \tau=\frac{2n-\alpha}{\beta}=2+\frac{2(q+1)}{q^2},\quad
+ \lambda=\frac{\alpha}{\beta}=\frac{4q+2}{q^2}.
+\]
+For large \(D\) this is below \(D^{-2}\). As \(\beta>1\) and
+\(\Lambda=O_n(\log(2D))\) on the upper interval, the two
+contributions are bounded by constants times
+\[
+ D^{2n}h_*=D^\alpha h_*^{1-\beta}\log^\alpha(2D)
+             =D^{2n-\tau}\log^{\lambda}(2D).
+\]
+This also dominates the preceding terms since \(2n-\tau>2q\ge n\).
+All constants are independent of the slice. On \(1/2\le r\le1\)
+we have \(dr\le d(r^2)\). Integrating Proposition~\ref{prop:lossless-slice}
+and applying Tonelli proves the bound on this annulus. The original
+counts are measurable. On the compact ball the real and imaginary
+parts of \(f\) are restricted analytic functions. Definable triviality
+applied to the family and its zero subset \cite[Theorem 5.22]{Coste}
+makes the count constant on each member of a finite partition into
+intervals and points.
+
+For a general comparison radius \(R\), repeat the proof with
+\(f(2^{-l}R\,\cdot)\), \(l\ge0\), always using the same upper bound
+\(M=\mu(f,aR)\) and the same \(L=\log(M/\delta)\).
+Sum the estimates with weights \(2^{-l}\). Bounded \(L\) is covered by
+the argument of Theorem~\ref{thm:fixed-upper} using the same majorant.
+This avoids any lower bound on the maximum modulus on a smaller ball. This proves the
+averaged assertions of Theorem~\ref{thm:average}.
+
+For sharpness in dimensions two and three consider
+\(f(z)=(1+e^{z_1},\ldots,1+e^{z_n})\) and fixed \(0<\delta<1/2\).
+Each coordinate of its sublevel lies in disjoint translates of the
+logarithm of the disk of radius \(\delta\) about \(-1\).
+The grid of zeros therefore contributes distinct components, at least
+\(c_nR^n\) of them for every \(R/2\le r\le R\) and large \(R\).
+Here \(L\asymp_{a,n,\delta}R\), as in \cite[Remark 1.3]{B}. \hfill\(\square\)
+
+\section{Exceptional radii and thin shells}\label{sec:exception}
+We can now use the packing estimates a second time, keeping the
+radius fixed. Recall that \(\zeta_h\) counts components in \(B_R\)
+having at least one zero in \(B_{(1-h)R}\).
+
+\begin{corollary}\label{thm:depth}
+For \(n\ge2\) and \(0<h\le1/2\),
+\[
+ \zeta_h(f,R,\delta)\ll_{a,n}
+    L^n\log^{2n-1}(2/h)+L^2h^{-(n-2)}\log^2(2/h).
+\]
+For \(n\ge4\), \(q=n-2\), sufficiently large \(L\) and
+\(0<h\le c_{a,n} L^{-2}\), we also have
+\[
+ \zeta_h(f,R,\delta)\ll_{a,n}
+           L^{\alpha_q}h^{-\beta_q}\log^{\alpha_q}(2/h),
+\]
+where \(\alpha_q,\beta_q\) are as in Section~\ref{sec:translation}.
+\end{corollary}
+\begin{proof}
+Scale \(R\) to one. In the proof of Theorem~\ref{thm:interior} the
+point on the slice has norm less than \(1-h/2\). Its squared depth
+is therefore at least \(h/2\). Use Proposition~\ref{prop:packing}
+with \(k=n-1\), or Proposition~\ref{prop:translation} in the stated
+range, on each regular slice and take expectations. Bounded values
+of \(L\) follow from \eqref{eq:bppss}.
+\end{proof}
+For \(n=2\) we can take \(h=L^{-\nu}\) with any fixed \(\nu>0\)
+and obtain \(O_{a,\nu}(L^2\log^3(2+L))\) as \(L\to\infty\).
+This includes zeros at a distance from the sphere much smaller
+than \(R/L\). For the maps of Section~\ref{sec:three}, however,
+the distance of every zero from the sphere is exponentially small
+in \(m\).
+
+\subsection{The size of the exceptional set}
+
+For fixed \(R\) set \(L=\log(\mu(f,aR)/\delta)\). For \(n\ge3\) and \(c>0\)
+let \(E_n(c)\) be the radii \(r\in(0,R]\) for which
+\(\zeta(f,r,\delta)\ge c L^{n+g_n}\).
+In dimensions three and four the upper power for the average lies
+strictly below the power in the lower construction. In particular,
+\[
+   \frac{|E_3(c)|}{R}\ll_{a,c}L^{-1/2},\qquad
+   \frac{|E_4(c)|}{R}\ll_{a,c}
+                    L^{-1/6}\log^{5/2}(2+L).
+\]
+Indeed, integrate the defining lower bound on \(E_n(c)\) and use
+Theorem~\ref{thm:average}. The same \(L\) is used throughout the
+interval. These estimates do not bound the count at a specified
+endpoint.
+
+There is also a pointwise restriction. For each fixed \(n\ge3\)
+and large \(L\), if \(R\in E_n(c)\) then all but an
+\(O_{a,n,c}(L^{-g_n})\) fraction of the counted components have
+every zero in the outer shell
+\[
+                  R(1-1/L)<|z|\le R .
+\]
+This follows from Theorem~\ref{thm:interior} with \(h=1/L\).
+For an even thinner shell take \(0<\epsilon<g_n/(n-2)\) and
+\(h=L^{-1-g_n/(n-2)+\epsilon}\). The first estimate of Corollary~\ref{thm:depth}
+bounds the fraction with a zero at depth at least \(hR\) by
+\[
+   O_{a,n,c,\epsilon}\!\left(L^{-g_n}\log^{2n-1}(2+L)
+      + L^{-(n-2)\epsilon}\log^2(2+L)\right)=o(1).
+\]
+In dimension three, almost all of these components must therefore
+have all their zeros within distance \(R L^{-3/2+\epsilon}\) of the
+sphere, for any fixed \(0<\epsilon<1/2\).
+
+\section{A fixed-radius upper bound on rational curves}\label{sec:rational}
+On a line, Jensen's formula applies as soon as the function takes
+one sufficiently large value nearby. On a rational curve we can still
+use this argument on disks in the parameter plane. Long annuli require
+a separate argument, since the number of disks needed to cover an
+annulus can grow with its modulus. We will count the zeros on a whole
+annulus at once.
+\begin{theorem}\label{thm:rational}
+Suppose rational curves of total parametrization degree \(d\)
+contain at least one zero in each of a collection of components
+counted by \(\zeta(f,R,\delta)\). Then the size of that collection is
+\[
+                      O_{a,n}(d^2+dL).
+\]
+Here the parametrizations are nonconstant rational maps from
+\(\mathbb P^1\) into \(\mathbb P^n\), and only the parts of their images
+in the affine chart are used. In particular for \(n=2\) and \(d=O(L)\)
+this gives the proposed quadratic bound on this collection.
+\end{theorem}
+\begin{proof}
+It suffices by summation to take a single parametrization \(\phi\) of
+degree \(d\) and scale \(R=1\). Put
+\(\Omega=\{\|\phi\|\le1\}\), and \(H=f\circ\phi\) away from the poles.
+We can count in parameter space, since any connected set in
+\(\Omega\cap\{\|H\|\le\delta\}\) maps to a connected set in the original
+sublevel. We may assume \(\Omega\) nonempty.
+
+\subsubsection*{A cover with room for analytic continuation}
+Choose \(B>2a\). Mark the preimages of \(\infty,B,-B\) for every
+nonconstant coordinate of \(\phi\). Put one marked point at infinity
+in the parameter by a change of variable. There are \(N=O_n(d)\)
+remaining marked points, forming a set \(P_0\subset\C\).
+All marks are outside \(\{\|\phi\|<a\}\).
+We claim that \(O_{a,n}(d)\) closed disks and round annuli cover
+\(\Omega\), with the disks expanded by a factor of eight, and the
+annuli expanded by five units of log radius on both ends, still
+mapping into \(\{\|\phi\|<a\}\).
+
+Two uniform normality facts will be useful. First, for any \(z\in\Omega\)
+at distance \(r\) from \(P_0\), the disk centered there of radius
+\(c_{a,n}r\) maps into \(\{\|\phi\|<a\}\). This follows from Montel's
+theorem on omitting the three marked values, by rescaling to the unit
+disk and using spherical equicontinuity at a bounded value. Second,
+on any circular annulus without marks, each coordinate has arbitrarily
+small spherical oscillation on every concentric circle sufficiently
+far in log radius from both ends. Otherwise, rescaling offending circles
+to the unit circle and taking a normal limit on \(\C^*\) contradicts
+Picard's theorem, since a nonconstant limit omitting three values
+would remain nonconstant on composition with the exponential.
+Constant coordinates cause no problem.
+
+In particular the entire inner annulus obtained by removing a fixed
+logarithmic width from both ends maps into \(\{\|\phi\|<a\}\)
+if it meets \(\Omega\). To see this, take the spherical oscillation
+small enough that on a circle with one point bounded by \(a\), the
+Euclidean vector oscillation is less than \((a-1)/4\). All circle
+means of the vector are the same Laurent coefficient. Starting at
+a circle meeting \(\Omega\), the means have norm at most \(1+(a-1)/4\),
+so by continuity no circle in this connected inner annulus can first
+reach norm \(a\). The argument applies also to infinite ends.
+
+Here are details of the number of pieces. Fix \(K\) so that \(\log K\)
+exceeds the required width by more than five, and then fix
+\(A>10K\). At \(z\in\Omega\) let \(p\) be a nearest mark, \(r=|p-z|\).
+If there is no other mark at distance in \([r/A,Ar]\) from \(p\),
+take \(S=P_0\cap B(p,r/A)\) and let \(d_S\) be its diameter and
+\(g_S\) its distance from the complement in \(P_0\) (possibly infinite).
+Then \(d_S\le2r/A,\ g_S\ge(A-1/A)r\).
+For any fixed \(p_S\in S\), the annulus
+\[
+                  Kd_S\le |w-p_S|\le g_S/K
+\]
+contains \(z\) and has the asserted extension by the second fact,
+applied between radii \(d_S\) and \(g_S\). A zero or infinite end
+cannot occur here, because the corresponding puncture maps outside
+\(\{\|\phi\|\le a\}\). Sets with \(g_S>2d_S\) are nested or disjoint because
+two overlapping nonnested ones would each have diameter greater than
+twice the other. Such a family has at most \(2N-1\) members.
+
+In the other case choose \(2^j\le r<2^{j+1}\). Use nested nets
+\(E_l\) of the finite set \(P_0\). Start with \(P_0\) at sufficiently
+negative scales and at scale \(l\) take a maximal \(2^l\)-separated
+subset of the previous net. Each point of \(P_0\) is within \(2^{l+1}\)
+of a point of that net. For fixed large \(h\) with \(2^h>32A\),
+representatives of \(p\) and the second mark at scale \(j-h\)
+are distinct but cannot both survive to scale \(j+h\). Thus \(z\)
+is within \(C_A2^j\) of a point lost between these two scales.
+For each such lost point, the eligible \(z\)'s are covered by a bounded
+number of disks centered on them of radius \(c_{a,n}2^j/10\), by
+planar packing and the first normality fact. Each lost net point
+is charged at most \(2h\) times over all \(j\). This proves the claim.
+
+\subsubsection*{Counting on the cover}
+In a disk where \(\|H\|\) reaches \(\delta\), choose a scalar projection
+of norm one attaining that value or larger. Jensen's formula centered
+at this point in the enlarged disk bounds the zeros in the original
+disk by \(O(L)\). On a disk with no such point, retain the whole
+disk as a low region.
+
+On an annulus write \(v=\log|w-p_S|\).
+By the three-circles theorem the radii where the circle maximum
+of \(\|H\|\) is strictly below \(\delta\) form one interval,
+possibly empty. Retain the corresponding annulus with its closure
+as a low region. If other radii occur, choose a single norm-one
+linear functional attaining modulus at least \(\delta/\sqrt2\)
+at points on the first and last circles with maximum at least
+\(\delta\). Such a functional is obtained by aligning the phases
+of the two unit vectors and bisecting them. Write \(h_0\) for the
+scalar projection. In logarithmic coordinates put
+\[
+ J(v)=\frac1{2\pi}\int_0^{2\pi}
+       \log\frac{|h_0(p_S+e^{v+i\theta})|}{M}\,d\theta.
+\]
+This nonpositive convex function has slope jumps counting scalar
+zeros, by the argument principle. At each selected end circle the
+one-sided slopes have modulus \(O(1+L)\). Indeed, if a right slope
+is \(b>0\), then \(J(v+s)\le-b\) for \(1/2\le s\le1\), by comparison
+with \(J(v+2)\le0\). A negative left slope is treated by reflection.
+Apply the submean inequality at the selected point to the
+logarithm on the log plane in a disk of radius four, contained in the
+enlarged strip. Its mean is at least \(-L-\log\sqrt2\). On the other
+hand the disk contains the rectangle with real displacements
+\([1/2,1]\) and imaginary displacements \([-\pi,\pi]\).
+The integral over the rectangle is at most \(-\pi b\), while the
+integrand elsewhere is nonpositive. This gives \(b\le16(L+\log\sqrt2)\).
+The reflected estimate and convexity bound both one-sided slopes.
+The number of zeros on
+the circles with maximum at least \(\delta\) is therefore \(O(L)\) per annulus.
+
+It remains to count components meeting a retained low region. Each
+component of \(\Omega\) that stays entirely in such a region contributes
+at most one. There are \(O_n(d^2)\) components of \(\Omega\) by clearing
+the common denominator and applying the planar sign-condition bound.
+Otherwise a path in the same component of \(\Omega\) leaving the region
+meets a boundary circle while still in the low region. On a circle,
+the inequality defining \(\Omega\) becomes a trigonometric polynomial
+inequality of degree \(O(d)\), giving \(O(d)\) arcs or isolated points,
+including the case of a whole circle. Each belongs to just one
+sublevel component. Summing over the \(O_{a,n}(d)\) pieces proves
+the estimate.
+\end{proof}
+
+\section{An explicit upper bound at a fixed radius}\label{sec:fixed}
+We return to the argument on the sphere in \cite{B}.
+The equation of a level of the squared norm of a degree \(d\)
+polynomial map has degree at most \(d\) separately in \(z\) and
+\(\bar z\). Keeping these two degrees separate when complexifying
+gives an explicit coefficient in \eqref{eq:bppss}. We do not know
+whether the power of \(L\) in this estimate is optimal.
+
+Let \(N=2n-1\) and write \(A(N,j)\) for the number of permutations
+of \(N\) letters with \(j\) descents. Put
+\[
+ K_n=\frac14\binom{2n}{n}
+       \left(1+\frac{A(2n-1,n-1)}{(2n-1)!}\right).
+\]
+The first two constants are \(K_2=5/2\) and \(K_3=31/4\).
+
+\begin{theorem}\label{thm:fixed-upper}
+Suppose \(n\ge2\), \(a>1\), \(r>0\), and \(0<\delta<M/2\), where
+\(M=\mu(f,ar)\) for a holomorphic map \(f\colon\C^n\to\C^n\). Then
+\[
+ \zeta(f,r,\delta)
+ \le K_n\left(\frac{\log(M/\delta)}{\log a}\right)^{2n-1}
+       + O_{a,n}\bigl((\log(M/\delta))^{2n-2}\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+After rescaling the source take \(r=1\). Set
+\[
+ d=\max\left\{1,\left\lceil
+    \frac{\log(8M/((a-1)\delta))}{\log a}\right\rceil\right\}.
+\]
+Cauchy's estimate on each complex radial line bounds the uniform
+Taylor remainder on \(B_1\) by \(M a^{-d}/(a-1)\le\delta/8\).
+Perturb this polynomial slightly to a polynomial map \(p\) of degree
+\(d\) with \(\|p-f\|_{B_1}<\delta/4\) whose leading forms have no
+common projective zero. Such forms are dense by the resultant
+criterion. The map is proper, hence finite (a compact affine
+algebraic set is finite) and open.
+
+Let \(S=\partial B_1\), \(h=\|p\|^2\), and choose
+\(\delta/3<s<2\delta/3\) with \(s^2\) a regular value of \(h|_S\).
+The set \(E=B_1\cap\{h\le s^2\}\) contains every zero of \(f\)
+in \(B_1\) and lies in \(\{\|f\|\le\delta\}\). Thus
+\(\zeta(f,1,\delta)\le b_0(E)\). Each component of \(E\) missing
+\(S\) contains a zero of \(p\). Otherwise, at a positive minimum of
+\(h\) on that component, openness gives preimages of smaller target norm
+arbitrarily near the minimizer. They are in the same component since
+the compact semialgebraic set \(E\) has only
+finitely many components. B\'ezout therefore bounds the number of components missing \(S\) by \(d^n\).
+Each component meeting \(S\) contains a component of \(S\cap E\).
+Unless \(S\cap E=S\), each such spherical component contains a
+component of the regular level \(W=S\cap\{h=s^2\}\). Indeed a component
+missing the level is both open and closed in \(S\).
+Consequently
+\begin{equation}\label{eq:wallcount}
+ \zeta(f,1,\delta)\le d^n+1+b_0(W).
+\end{equation}
+
+\subsubsection*{A compactification of the level}
+On \(\mathbb P^n\times\mathbb P^n\) take the smooth incidence variety
+\[
+ X=\left\{([z],[w]):\ \sum_{i=1}^n z_iw_i=z_0w_0\right\},
+ \qquad \sigma([z],[w])=([\bar w],[\bar z]).
+\]
+The fixed locus of \(\sigma\) on \(X\) is precisely \(S\), since
+\(w=\bar z\) in projective coordinates forces \(z_0\ne0\).
+Bihomogenizing \(h-s^2\), with \(w\) replacing the conjugate variables,
+gives a real section of \(\mathcal O_X(d,d)\). Its restriction to the
+fixed locus is transverse to zero. A sufficiently small real perturbation
+therefore preserves the diffeomorphism type of the real level.
+By Bertini the perturbation can be chosen with smooth complex zero
+divisor \(Y\), since the real sections are Zariski dense in the
+complex linear system. Thus \(Y(\R)\cong W\). Write
+\(H=c_1(\mathcal O_X(1,1))\), so
+\(\dim_{\C}X=N\) and \(\int_X H^N=\binom{2n}{n}\).
+
+\subsubsection*{Counting the real components}
+Use mod-two Betti numbers and write \(b_*=\sum_i b_i\).
+The manifold \(W\) is closed of positive even dimension \(N-1\).
+Poincar\'e duality, Smith's inequality and the
+Comessatti--Petrovsky--Oleinik inequality give
+\begin{equation}\label{eq:smithhodge}
+ 4b_0(W)\le b_*(W)+\chi(W)
+      \le b_*(Y)+h^{n-1,n-1}(Y).
+\end{equation}
+The first inequality counts the two end Betti numbers in twice the
+even Betti sum. For the two estimates used in the second inequality see
+Degtyarev and Kharlamov \cite[Theorems 2.3.1 and 2.4.1]{DK}.
+
+For clarity we compute the leading coefficients. Weak Lefschetz
+and duality bound the nonmiddle Betti numbers of \(Y\) by constants
+depending only on \(n\), both over \(\C\) and over \(\mathbb F_2\).
+By Hirzebruch--Riemann--Roch \cite{Hirzebruch}
+and adjunction, with \(x_i\) the Chern roots of \(TX\),
+\[
+ \chi_y(Y):=\sum_{p,q}(-1)^q h^{p,q}(Y)y^p
+  =\int_X\left(\prod_{i=1}^N\frac{x_i(1+ye^{-x_i})}{1-e^{-x_i}}\right)
+        \frac{1-e^{-dH}}{1+ye^{-dH}} .
+\]
+Only the degree-zero part \((1+y)^N\) of the product contributes
+to the coefficient of \(d^N\). Since \(N\) is odd, the Eulerian
+identity
+\(\sum_{\ell\ge1}\ell^N u^{\ell-1}
+  =\sum_{j=0}^{N-1}A(N,j)u^j/(1-u)^{N+1}\)
+gives
+\[
+ (1+y)^N[t^N]\frac{1-e^{-t}}{1+ye^{-t}}
+   =\frac1{N!}\sum_{j=0}^{N-1} A(N,j)(-y)^j.
+\]
+Indeed one expands the fraction as
+\(1-(1+y)\sum_{\ell\ge1}(-y)^{\ell-1}e^{-\ell t}\).
+Evaluating the resulting polynomial at \(y=-1\) yields
+\(\chi(Y)=\binom{2n}{n}d^N+O_n(d^{N-1})\).
+Since \(N-1\) is even, \(b_*(Y)=\chi(Y)+O_n(1)\).
+Extracting the coefficient of \(y^{n-1}\) likewise gives
+\[
+ h^{n-1,n-1}(Y)=\binom{2n}{n}\frac{A(N,n-1)}{N!}\,d^N
+       +O_n(d^{N-1}).
+\]
+Combining \eqref{eq:wallcount} and \eqref{eq:smithhodge} proves the
+claim since \(n\le N-1\) and
+\(d=\log(M/\delta)/\log a+O_a(1)\).
+\end{proof}
+
+\section{Open problems}
+
+The first question left open by the construction is the original
+question \cite[Remark 1.3]{B} in dimension two. In Section~\ref{sec:three} one coordinate
+records the two angles and two further coordinates cancel a linear
+term in the squared norm. Can one obtain the same separation with
+two coordinates? Theorem~\ref{thm:rational} restricts where a
+counterexample could occur. Also, by Corollary~\ref{thm:depth},
+a lower bound \(L^{2+\epsilon}\) along a sequence with \(L\to\infty\)
+would force all but a vanishing proportion of the counted components
+to have every zero closer to the sphere than \(R L^{-\nu}\),
+for each fixed \(\nu>0\).
+
+The second question is whether \(\overline{\zeta}(f,R,\delta)\ll_{a,n}L^n\)
+in every dimension. Consider \(n=4\). The grid gives the lower power
+four, while Theorem~\ref{thm:average} gives \(9/2\) with a logarithmic
+factor. In the proof, the count of intervals of very small length is
+bounded by the number of points in a list of size \(O(D^8)\). It would
+be useful to bound the integrated contribution of these intervals more
+directly. At one radius the lower power is already \(14/3\).
+
+Finally, how large can the exponent at a single radius be for
+\(n\ge3\)? Even in dimension three we only have
+\(7/2\le\theta_3\le5\). The upper bound is \eqref{eq:bppss}, whose
+proof loses the extra powers when it counts on the sphere. By
+Theorem~\ref{thm:interior}, all but \(O_{a,n}(L^n)\) of the counted
+components have every zero within distance \(R/L\) of the sphere,
+so a larger count must be found there. A useful feature of the example is that the
+separation persists over an interval of target radii whose logarithmic
+length is of order \(D\). Thus averaging over that interval in the
+logarithm of the target radius still allows the power \(7/2\).
+
+What is the order of growth of \(\theta_n\) in \(n\)? We have
+\((4-2\sqrt2)n+O(1/n)\le\theta_n\le 2n-1\), so the slope lies between
+about \(1.17\) and \(2\). The maximum in \eqref{eq:gain} is attained
+near \(p=(1-1/\sqrt2)n<n/3\), so the restriction \(p\le n/3\) does not
+limit the slope. A larger slope needs a construction whose gain per
+parameter plane exceeds \(p(n-2p)/(n-p)\).
+
+How slowly can a map grow and still exceed the B\'ezout power? By
+the remark at the end of Section~\ref{sec:entire}, one can have
+\(\log(1+\mu(G,T))=O_n(\log^2(2+T))\) if one only excludes exponents
+below \(n+g_n\), while a polynomial map has \(\log\mu(G,T)=O(\log T)\)
+and a bounded count. In that argument the term
+\(D_\ell\log(T/S_\ell)\) of the current factor reaches order
+\(\log^2T\) between consecutive scales, because the coefficients of the
+earlier factors enter \(A_\ell\) and force \(\log S_{\ell+1}\) to be a
+large power of \(\log S_\ell\). Is there an entire map with \(\log\mu(G,T)=o(\log^2T)\) and
+\(\zeta(G,s_j,1)\ge(\log\mu(G,as_j))^{n+\epsilon}\) along a sequence
+\(s_j\to\infty\)?
+
+\subsection*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems.
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\subsection*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\subsection*{Declaration of generative AI and AI-assisted technologies}
+The author chose the problem and directed the research. The earlier
+work on this project used Claude (Anthropic). ChatGPT and Codex
+(OpenAI), including agents working in parallel, contributed to the
+constructions, the proofs and their checking, the computational
+examples, and the writing of this manuscript. Two independent
+readings by Claude (Anthropic) checked the proofs
+line by line, together covering Sections~\ref{sec:three}
+to~\ref{sec:fixed}, and checked the references against their
+sources. Gemini (Google) refereed Sections~\ref{sec:lower}
+to~\ref{sec:average} independently. The question and the island bound used throughout are due to Buhovsky, I.~Polterovich, L.~Polterovich, Shelukhin and Stojisavljevi\'c \cite{B}, and the unbounded zero count to Cornalba and Shiffman \cite{CS}. The author directed the work and is responsible for the
+content of the paper and for decisions concerning its dissemination.
+
+\subsection*{Computations}
+The accompanying code checks the exponents, the congruences in
+selected examples, and the signs at sample points in
+Section~\ref{sec:three}. The proofs are independent of the code.
+
+\begin{thebibliography}{BPPPSS}
+\bibitem[BPR]{BPR}
+S.~Basu, R.~Pollack and M.-F.~Roy,
+\emph{An asymptotically tight bound on the number of semi-algebraically connected components of realizable sign conditions},
+Combinatorica \textbf{29} (2009), 523--546.
+\href{https://arxiv.org/abs/math/0603256}{arXiv:math/0603256}.
+
+\bibitem[BPPPSS]{BPPPSS}
+L.~Buhovsky, J.~Payette, I.~Polterovich, L.~Polterovich,
+E.~Shelukhin and V.~Stojisavljevi\'c,
+\emph{Coarse nodal count and topological persistence},
+J. Eur. Math. Soc. \textbf{28} (2026), no.~7, 3131--3202.
+\href{https://doi.org/10.4171/jems/1521}{doi:10.4171/jems/1521}.
+
+\bibitem[BPPSS]{B}
+L.~Buhovsky, I.~Polterovich, L.~Polterovich, E.~Shelukhin and
+V.~Stojisavljevi\'c,
+\emph{Persistent transcendental B\'ezout theorems},
+Forum Math. Sigma \textbf{12} (2024), e72, 1--28.
+\href{https://doi.org/10.1017/fms.2024.49}{doi:10.1017/fms.2024.49}.
+
+\bibitem[Bu]{Bu}
+L.~Buhovsky,
+\emph{Courant, B\'ezout and persistence},
+in: European Congress of Mathematics, EMS Press, 2026, 333--349.
+\href{https://doi.org/10.4171/9ecm/14}{doi:10.4171/9ecm/14}.
+
+\bibitem[Ca]{Ca}
+J.~A.~Carlson,
+\emph{A moving lemma for the transcendental Bezout problem},
+Ann. of Math. (2) \textbf{103} (1976), no.~2.
+\href{https://doi.org/10.2307/1971008}{doi:10.2307/1971008}.
+
+\bibitem[CS]{CS}
+M.~Cornalba and B.~Shiffman,
+\emph{A counterexample to the \textquotedblleft transcendental Bezout problem\textquotedblright},
+Ann. of Math. (2) \textbf{96} (1972), 402--406.
+\href{https://doi.org/10.2307/1970794}{doi:10.2307/1970794}.
+
+\bibitem[Co]{Coste}
+M.~Coste,
+\emph{An Introduction to O-minimal Geometry}, lecture notes, Institut
+de Recherche Math\'ematique de Rennes, 1999.
+\href{https://perso.univ-rennes1.fr/michel.coste/polyens/OMIN.pdf}{Online text}.
+
+\bibitem[DK]{DK}
+A.~Degtyarev and V.~Kharlamov,
+\emph{Topological properties of real algebraic varieties\textup{:}
+du c\^ot\'e de chez Rokhlin},
+Russian Math. Surveys \textbf{55} (2000), 735--814.
+\href{https://arxiv.org/abs/math/0004134}{arXiv:math/0004134}.
+
+\bibitem[G]{G}
+P.~Griffiths,
+\emph{Function theory of finite order on algebraic varieties.~I(B)},
+J. Differential Geom. \textbf{7} (1972), 45--66.
+\href{https://doi.org/10.4310/jdg/1214430819}{doi:10.4310/jdg/1214430819}.
+
+\bibitem[H]{Hirzebruch}
+F.~Hirzebruch,
+\emph{Topological Methods in Algebraic Geometry},
+3rd enlarged ed., Springer-Verlag, Berlin, 1966.
+
+\bibitem[J]{J}
+S.~Ji,
+\emph{Bezout estimate for entire holomorphic maps and their Jacobians},
+Amer. J. Math. \textbf{117} (1995), no.~2.
+\href{https://doi.org/10.2307/2374920}{doi:10.2307/2374920}.
+
+\bibitem[L]{L}
+B.~Q.~Li,
+\emph{On the Bezout problem and area of interpolating varieties
+in \(\C^n\).~II},
+Amer. J. Math. \textbf{120} (1998), no.~6, 1191--1198.
+\href{https://doi.org/10.1353/ajm.1998.0050}{doi:10.1353/ajm.1998.0050}.
+
+\bibitem[LT]{LT}
+B.~Q.~Li and B.~A.~Taylor,
+\emph{On the Bezout problem and area of interpolating varieties
+in \(\C^n\)},
+Amer. J. Math. \textbf{118} (1996), no.~5, 989--1010.
+\href{https://doi.org/10.1353/ajm.1996.0041}{doi:10.1353/ajm.1996.0041}.
+
+\bibitem[S]{S}
+V.~Stojisavljevi\'c,
+\emph{Harmonic functions with highly intersecting zero sets},
+Proc. Amer. Math. Soc. \textbf{155} (2027), no.~2, 699--709.
+\href{https://doi.org/10.1090/proc/17887}{doi:10.1090/proc/17887}.
+
+\end{thebibliography}
+\end{document}
