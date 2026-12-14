@@ -2312,6 +2312,10 @@ large power of \(\log S_\ell\). Is there an entire map with \(\log\mu(G,T)=o(\lo
 
 \subsection*{Acknowledgements and funding}
 This paper is part of a broader research project on proving open problems with AI systems.
+The work was done by multiple AI agents, Claude (Anthropic) and Codex
+(OpenAI), connected to Math Brain \cite{MathBrainRepo} and working
+inside the Brain framework \cite{BrainFramework}; see also the Math
+Brain paper \cite{MathBrainPaper}.
 The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
 
 \subsection*{Declaration of competing interest}
@@ -2330,10 +2334,13 @@ sources. Gemini (Google) refereed Sections~\ref{sec:lower}
 to~\ref{sec:average} independently. The question and the island bound used throughout are due to Buhovsky, I.~Polterovich, L.~Polterovich, Shelukhin and Stojisavljevi\'c \cite{B}, and the unbounded zero count to Cornalba and Shiffman \cite{CS}. The author directed the work and is responsible for the
 content of the paper and for decisions concerning its dissemination.
 
-\subsection*{Computations}
+\subsection*{Code and data availability}
 The accompanying code checks the exponents, the congruences in
 selected examples, and the signs at sample points in
 Section~\ref{sec:three}. The proofs are independent of the code.
+The source files, the compiled paper and the code are at
+\url{https://github.com/yspennstate/coarse-zeros-and-the-boundary-of-a-ball}.
+The work used Math Brain \cite{MathBrainRepo}.
 
 \begin{thebibliography}{BPPPSS}
 \bibitem[BPR]{BPR}
@@ -2417,6 +2424,19 @@ B.~Q.~Li and B.~A.~Taylor,
 in \(\C^n\)},
 Amer. J. Math. \textbf{118} (1996), no.~5, 989--1010.
 \href{https://doi.org/10.1353/ajm.1996.0041}{doi:10.1353/ajm.1996.0041}.
+
+\bibitem[Sh1]{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem[Sh2]{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem[Sh3]{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent
+mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
 
 \bibitem[S]{S}
 V.~Stojisavljevi\'c,
