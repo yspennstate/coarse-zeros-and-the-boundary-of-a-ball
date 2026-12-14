@@ -2293,22 +2293,13 @@ logarithm of the target radius still allows the power \(7/2\).
 
 What is the order of growth of \(\theta_n\) in \(n\)? We have
 \((4-2\sqrt2)n+O(1/n)\le\theta_n\le 2n-1\), so the slope lies between
-about \(1.17\) and \(2\). The maximum in \eqref{eq:gain} is attained
-near \(p=(1-1/\sqrt2)n<n/3\), so the restriction \(p\le n/3\) does not
-limit the slope. A larger slope needs a construction whose gain per
-parameter plane exceeds \(p(n-2p)/(n-p)\).
-
-How slowly can a map grow and still exceed the B\'ezout power? By
-the remark at the end of Section~\ref{sec:entire}, one can have
-\(\log(1+\mu(G,T))=O_n(\log^2(2+T))\) if one only excludes exponents
-below \(n+g_n\), while a polynomial map has \(\log\mu(G,T)=O(\log T)\)
-and a bounded count. In that argument the term
-\(D_\ell\log(T/S_\ell)\) of the current factor reaches order
-\(\log^2T\) between consecutive scales, because the coefficients of the
-earlier factors enter \(A_\ell\) and force \(\log S_{\ell+1}\) to be a
-large power of \(\log S_\ell\). Is there an entire map with \(\log\mu(G,T)=o(\log^2T)\) and
-\(\zeta(G,s_j,1)\ge(\log\mu(G,as_j))^{n+\epsilon}\) along a sequence
-\(s_j\to\infty\)?
+about \(1.17\) and \(2\). The lower bound comes from the scales in
+\eqref{eq:lower-scales}: with \(D=mb\), \(s=n-2p\) and
+\(m^p=b^s=D^\gamma\), the \(p\) parameter planes together give the
+gain \(\gamma=ps/(p+s)=p(n-2p)/(n-p)\). Its maximum over \(p\) is
+attained near \(p=(1-1/\sqrt2)n<n/3\), so the restriction \(p\le n/3\)
+does not limit the slope. A larger slope needs a construction whose
+gain is not tied to this balance between the two scales \(m\) and \(b\).
 
 \subsection*{Acknowledgements and funding}
 This paper is part of a broader research project on proving open problems with AI systems.
@@ -2385,7 +2376,7 @@ Ann. of Math. (2) \textbf{96} (1972), 402--406.
 M.~Coste,
 \emph{An Introduction to O-minimal Geometry}, lecture notes, Institut
 de Recherche Math\'ematique de Rennes, 1999.
-\href{https://perso.univ-rennes1.fr/michel.coste/polyens/OMIN.pdf}{Online text}.
+\href{https://web.archive.org/web/20201111232331/https://perso.univ-rennes1.fr/michel.coste/polyens/OMIN.pdf}{Archived online text}.
 
 \bibitem[DK]{DK}
 A.~Degtyarev and V.~Kharlamov,
