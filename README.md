@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem.
 
+DOI: [10.5281/zenodo.25181554](https://doi.org/10.5281/zenodo.25181554)
+
 Paper: [Coarse_Zeros_and_the_Boundary.pdf](Coarse_Zeros_and_the_Boundary.pdf) (source: [Coarse_Zeros_and_the_Boundary.tex](Coarse_Zeros_and_the_Boundary.tex)).
 
 ## Abstract
